@@ -4,7 +4,8 @@ import unittest
 import numpy as np
 import torch
 
-from benchmark_eight import COUNT, Group, Run, grouped_step
+from benchmark_eight import COUNT
+from .parallel import Group, Run, grouped_step
 from .pilot import jobs
 from .records import step
 

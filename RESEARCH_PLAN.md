@@ -12,6 +12,10 @@ All 39 pilot runs use batches of up to **2,048 sentences**. On the RX 7900 XTX, 
 
 With 20 epochs and partial batches grouped by sentence length, this gives 10,020 attempted updates per run, compared with 156,540 at 128. Interpret the pilot results at this batch size. A follow-up could repeat the clean, scattered-error and targeted-error comparisons at 128 and 512, holding the examples, seed and optimiser settings fixed. Compare the change from each batch size’s own clean baseline to see whether batch size affects sensitivity to rare errors. See the [batch size research](phase1/research/references.md#batch-size-and-learning).
 
+## Grouped training
+
+The [overnight runner](phase1/RUNNING.md) trains up to 20 models together. It keeps the first three runs for review, followed by groups of 20 and 16 if all remaining runs are pending. Each model receives its own 2,048-row batch or the same smaller final batch within a length bucket. Each uses its own optimiser state, loss scale and clipping. Timing is shared across active runs, so group membership matters when interpreting training speed. The batch-size research question remains separate from this change in scheduling.
+
 ## Training conditions
 
 Use one unchanged clean baseline (A). At each nonzero rate, build one scattered-error dataset (B) and one targeted-error dataset (C). Each dataset contains one million rows. The rate is the fraction of rows changed.

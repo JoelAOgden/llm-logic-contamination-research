@@ -20,6 +20,10 @@ Save full model and optimiser state only at checkpoints. Between checkpoints rec
 
 The runner uses a 250-step recovery interval. Use a clock shared with the event log. Use device events for asynchronous GPU operations and record wall time separately. Measure logging overhead before launching the full campaign.
 
+## Grouped timing
+
+The grouped runner logs the member names and starting attempt of each group in every participating run’s `events.jsonl`. The recorded batch times are common to all members. For aggregate throughput, sum the model-specific row or token counts and divide by the shared time once. Use the event log to distinguish single-model segments from grouped segments after a restart. Checkpoint writes and per-model evaluation are separate.
+
 ## Preserve the meaning of each record
 
 - **Run configuration.** Record the architecture, token IDs, precision policy, optimiser settings, loss reduction, masking, batching, cache reset policy and training seed (currently 704).

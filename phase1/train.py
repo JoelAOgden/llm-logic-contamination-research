@@ -15,8 +15,8 @@ import torch
 from . import checkpoints as cp
 from .evaluate import evaluate
 from .language import TOKEN_IDS, encode
-from .pilot import BATCH, EPOCHS, PILOT, ROOT, jobs, read_rows
-from .trainer import audit, train
+from .pilot import BATCH, EPOCHS, GROUP_SIZE, PILOT, ROOT, jobs, read_rows
+from .trainer import audit, train_group
 from .verify_pilot import verify
 
 
@@ -82,25 +82,22 @@ def smoke(device, stop):
         lengths.append(len(tokens)-1)
     lengths = np.asarray(lengths)
     with tempfile.TemporaryDirectory() as tmp:
-        for job in jobs()[::13]:
-            if stop():
-                return
-            folder = Path(tmp) / job.name
-            calls = 0
+        items = [(job, Path(tmp) / job.name, data) for job in jobs()[::13]]
+        calls = 0
 
-            def halfway():
-                nonlocal calls
-                calls += 1
-                return calls > 1 or stop()
+        def halfway():
+            nonlocal calls
+            calls += 1
+            return calls > 1 or stop()
 
-            args = (job, folder, data, lengths, device)
-            train(*args, halfway, epochs=1)
-            if stop():
-                return
-            final = train(*args, stop, epochs=1)
-            if stop():
-                return
-            audit(folder, lengths, epochs=1)
+        train_group(items, lengths, device, halfway, epochs=1)
+        if stop():
+            return
+        paths = train_group(items, lengths, device, stop, epochs=1)
+        if stop() or paths is None:
+            return
+        for final in paths:
+            audit(final.parent, lengths, epochs=1)
             saved = cp.load(final)
             if not saved["progress"]["updates"]:
                 raise RuntimeError("Preflight failed. All training updates were skipped.")
@@ -155,43 +152,74 @@ def campaign(folder, device, stop, proceed=False):
             if not last or not (last / "evaluation" / "summary.json").exists():
                 raise SystemExit("The first three runs are not complete. Use ./overnight.sh")
         cp.publish_text(review, "First three comparisons reviewed.\n")
+    eligible = queue if review.exists() else queue[:3]
     results = {}
-    checked = False
-    for idx, job in enumerate(queue):
+    pending, unscored = [], []
+    for job in eligible:
         if stop():
             return
-        if idx == 3 and not review.exists():
-            print(f"Review pause. See {folder / 'results.csv'}. After review use ./overnight.sh --continue")
-            return
-        run = folder / job.name
         last = completed(folder, job)
-        if last is not None:
-            cp.load(last, job.settings(device, EPOCHS))
-        if not last or not (last / "evaluation" / "summary.json").exists():
-            if not checked:
-                print("Checking the pilot datasets before continuing.", flush=True)
-                manifest = json.loads((PILOT / "manifest.json").read_text())
-                if verify(PILOT, manifest, PILOT.parent / "train_1m.txt") != manifest["verified"]:
-                    raise ValueError("Pilot verification failed")
-                if stop():
-                    return
-                smoke(device, stop)
-                checked = True
-            if stop():
-                return
-            if last is None:
-                print(f"Run {idx+1}/{len(queue)} | {job.name} | batch size {BATCH:,}", flush=True)
-                data, lengths = read_rows(job.source, 1_000_000)
-                last = train(job, run, data, lengths, device, stop)
-                if stop() or not last:
-                    return
-                audit(run, lengths)
-                del data, lengths
+        if last is None:
+            pending.append(job)
+            continue
+        cp.load(last, job.settings(device, EPOCHS))
+        report = last / "evaluation" / "summary.json"
+        if report.exists():
+            results[job.name] = json.loads(report.read_text())
+        else:
+            unscored.append((job, last))
+
+    def score(job, last):
         report = evaluate(last, device, stop)
         if report is None:
-            return
+            return False
         results[job.name] = report
         summary(folder, results)
+        return True
+
+    if pending or unscored:
+        print("Checking the pilot datasets before continuing.", flush=True)
+        manifest = json.loads((PILOT / "manifest.json").read_text())
+        if verify(PILOT, manifest, PILOT.parent / "train_1m.txt") != manifest["verified"]:
+            raise ValueError("Pilot verification failed")
+        if stop():
+            return
+        smoke(device, stop)
+    for job, last in unscored:
+        if stop() or not score(job, last):
+            return
+    for first in range(0, len(pending), GROUP_SIZE):
+        wave = pending[first:first+GROUP_SIZE]
+        print(f"Preparing {len(wave)} runs | {BATCH:,} rows per model", flush=True)
+        datasets, items = {}, []
+        for job in wave:
+            if stop():
+                return
+            if job.source not in datasets:
+                data, lengths = read_rows(job.source, 1_000_000)
+                if not datasets:
+                    reference = lengths
+                elif not np.array_equal(reference, lengths):
+                    raise ValueError(f"Length mismatch in {job.name}")
+                datasets[job.source] = data
+            items.append((job, folder / job.name, datasets[job.source]))
+        if stop():
+            return
+        paths = train_group(items, reference, device, stop, epochs=EPOCHS)
+        del items, datasets, data
+        if paths is None or stop():
+            return
+        for job in wave:
+            if stop():
+                return
+            audit(folder / job.name, reference, epochs=EPOCHS)
+        for job, last in zip(wave, paths):
+            if stop() or not score(job, last):
+                return
+    summary(folder, {j.name: results[j.name] for j in eligible})
+    if not review.exists():
+        print(f"Review pause. See {folder / 'results.csv'}. After review use ./overnight.sh --continue")
+        return
     print("All 39 runs trained and evaluated.")
 
 

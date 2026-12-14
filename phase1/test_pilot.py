@@ -19,7 +19,7 @@ from .model import LogicLM
 from .pilot import BATCH, MODELS, ROOT, SEED, batches, jobs
 from .records import Capture
 from .train import Stop, campaign, exclusive
-from .trainer import audit, train
+from .trainer import audit, train, train_group
 
 CPU = torch.device("cpu")
 
@@ -173,27 +173,24 @@ class PilotTests(unittest.TestCase):
     def test_review_gate_and_queue_restart(self):
         # Use all 39 real job definitions with a tiny corpus and one epoch.
         from . import train as runner
-        def run(job, folder, data, lengths, device, stop):
-            return train(job, folder, data, lengths, device, stop, epochs=1)
         def verify_test(folder, labels, base):
             return labels["verified"]
         with (patch.object(runner, "EPOCHS", 1), patch.object(runner, "smoke"),
               patch.object(runner, "verify", verify_test),
               patch.object(runner, "read_rows", return_value=(self.data, self.lengths)),
-              patch.object(runner, "train", side_effect=run) as calls,
-              patch.object(runner, "audit", side_effect=lambda p, l: audit(p, l, 1)),
+              patch.object(runner, "train_group", wraps=train_group) as calls,
               patch.object(runner, "evaluate", side_effect=lambda p, d, s: evaluate(
                   p, d, s, (self.data, self.lengths, self.labels))),
               contextlib.redirect_stdout(io.StringIO())):
             with self.assertRaises(SystemExit):
                 campaign(self.root, CPU, Stop(), proceed=True)
             campaign(self.root, CPU, Stop())
-            self.assertEqual(calls.call_count, 3)
+            self.assertEqual(calls.call_count, 1)
             campaign(self.root, CPU, Stop())
-            self.assertEqual(calls.call_count, 3)
+            self.assertEqual(calls.call_count, 1)
             campaign(self.root, CPU, Stop(), proceed=True)
             campaign(self.root, CPU, Stop())
-            self.assertEqual(calls.call_count, 39)
+            self.assertEqual([len(call.args[0]) for call in calls.call_args_list], [3, 20, 16])
             self.assertEqual(len((self.root/"results.csv").read_text().splitlines()), 40)
 
     def test_evaluation(self):

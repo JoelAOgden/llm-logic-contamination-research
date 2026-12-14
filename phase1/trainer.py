@@ -1,4 +1,5 @@
-"""Train a single job and resume from the first uncommitted batch."""
+"""Train independent jobs together and resume each from its next uncommitted batch."""
+import gc
 import json
 import time
 import traceback
@@ -7,8 +8,8 @@ import numpy as np
 import torch
 
 from . import checkpoints as cp
-from .model import LogicLM
-from .pilot import EPOCHS, INTERVAL, MODELS, SEED, batches
+from .parallel import Group, Run, grouped_step
+from .pilot import BATCH, EPOCHS, GROUP_SIZE, INTERVAL, batches
 from .records import Records, step
 
 
@@ -18,76 +19,148 @@ def event(folder, message, **details):
         f.write(json.dumps(entry) + "\n")
 
 
-def train(job, folder, data, lengths, device, stop, epochs=EPOCHS, interval=INTERVAL):
-    folder.mkdir(parents=True, exist_ok=True)
-    settings = job.settings(device, epochs)
-    torch.manual_seed(SEED)
-    model = LogicLM(MODELS[job.variant]).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=settings["lr"],
-                                  weight_decay=settings["weight_decay"])
-    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
-    state = dict(epoch=0, batch=0, attempt=0, updates=0, examples=0, tokens=0,
-                 skipped_in_row=0)
-    records = Records()
-    last = cp.latest(folder)
-    if last is None:
-        cp.check_space(folder)
-        last = cp.save(folder, model, optimizer, scaler, state, settings, records, "start")
-    else:
-        saved = cp.load(last, settings)
-        state = saved["progress"]
-        model.load_state_dict(saved["weights"])
-        optimizer.load_state_dict(saved["optimizer"])
-        scaler.load_state_dict(saved["scaler"])
-        torch.set_rng_state(saved["rng"])
-        if device.type == "cuda":
-            torch.cuda.set_rng_state(saved["gpu_rng"])
-    event(folder, "open", checkpoint=last.name)
-    print(f"{job.name} | {state['epoch']}/{epochs} epochs complete | "
-          f"{state['attempt']:,} batches committed", flush=True)
+class Session(Run):
+    """One model owns its own checkpoints, progress, optimiser and records."""
+    def __init__(self, job, folder, data, device, epochs):
+        super().__init__(job, device)
+        self.folder, self.data = folder, data
+        self.settings = job.settings(device, epochs)
+        self.records = Records()
+        folder.mkdir(parents=True, exist_ok=True)
+        self.last = cp.latest(folder)
+        if self.last is None:
+            self.save("start")
+        else:
+            saved = cp.load(self.last, self.settings)
+            self.state = saved["progress"]
+            self.model.load_state_dict(saved["weights"])
+            self.opt.load_state_dict(saved["optimizer"])
+            self.scaler.load_state_dict(saved["scaler"])
+            torch.set_rng_state(saved["rng"])
+            if device.type == "cuda":
+                torch.cuda.set_rng_state(saved["gpu_rng"])
+        event(folder, "open", checkpoint=self.last.name)
+        print(f"{job.name} | {self.state['epoch']}/{epochs} epochs complete | "
+              f"{self.state['attempt']:,} batches committed", flush=True)
+
+    def save(self, reason):
+        cp.check_space(self.folder)
+        self.last = cp.save(self.folder, self.model, self.opt, self.scaler, self.state,
+                            self.settings, self.records, reason)
+        if self.records.batches:
+            loss = sum(v["loss_sum"].sum(dtype=float) for v in self.records.visits)
+            tokens = sum(v["targets"].sum() for v in self.records.visits)
+            print(f"{self.job.name} | {self.last.name} | epochs {self.state['epoch']}/"
+                  f"{self.settings['epochs']} | loss {loss/tokens:.5f} | skips "
+                  f"{self.state['attempt']-self.state['updates']}", flush=True)
+        self.records = Records()
+
+
+def _train_together(items, lengths, device, stop, epochs, interval):
+    runs = [Session(job, folder, data, device, epochs) for job, folder, data in items]
+    total_tokens = int(lengths.sum())
     ids = None
+    active = runs
     try:
-        while state["epoch"] < epochs:
-            plan = batches(lengths, state["epoch"])
-            if not 0 <= state["batch"] < len(plan) or (
-                    state["attempt"] != state["epoch"]*len(plan)+state["batch"]):
-                raise ValueError("Unexpected sampler position")
-            for length, ids in plan[state["batch"]:]:
+        # A stop during a series of atomic saves can leave some jobs further ahead.
+        # Only the least advanced jobs train until the next shared sampler position.
+        plan = batches(lengths, 0)
+        steps = len(plan)
+        for r in runs:
+            s = r.state
+            if not (0 <= s["epoch"] <= epochs and 0 <= s["batch"] < steps
+                    and s["attempt"] == s["epoch"]*steps + s["batch"]
+                    and s["attempt"] <= epochs*steps):
+                raise ValueError(f"Unexpected sampler position for {r.job.name}")
+        plan_epoch = 0
+        while True:
+            start = min(r.state["attempt"] for r in runs)
+            if start == epochs*steps:
+                break
+            active = [r for r in runs if r.state["attempt"] == start]
+            end = min((r.state["attempt"] for r in runs if r.state["attempt"] > start),
+                      default=epochs*steps)
+            group = Group(active) if len(active) > 1 else None
+            datasets = [r.data for r in active]
+            names = [r.job.name for r in active]
+            print(f"Training {len(active)} together | batch {BATCH:,} each | "
+                  f"steps {start+1:,}–{end:,}", flush=True)
+            for r in active:
+                event(r.folder, "group", members=names, attempt=start)
+            for attempt in range(start, end):
                 if stop():
-                    if records.batches:
-                        last = cp.save(folder, model, optimizer, scaler, state, settings, records, "pause")
-                    event(folder, "pause", checkpoint=last.name)
+                    for r in runs:
+                        if r.records.batches:
+                            r.save("pause")
+                        event(r.folder, "pause", checkpoint=r.last.name)
                     return None
-                if not records.batches:
-                    cp.check_space(folder)
-                records.append(*step(model, optimizer, scaler, data, ids, length, state, device))
-                skipped = records.batches[-1][-2]
-                state["skipped_in_row"] = state["skipped_in_row"]+1 if skipped else 0
-                if state["skipped_in_row"] >= 20:
-                    raise FloatingPointError("20 consecutive skipped updates")
-                finished = state["batch"] == len(plan)
-                if finished:
-                    state["epoch"] += 1
-                    state["batch"] = 0
-                    if (state["examples"] != len(lengths)*state["epoch"] or
-                            state["tokens"] != int(lengths.sum())*state["epoch"]):
-                        raise RuntimeError("Inconsistent row or token totals")
-                if finished or state["attempt"] % interval == 0:
-                    last = cp.save(folder, model, optimizer, scaler, state, settings, records,
-                                   "epoch" if finished else "interval")
-                    loss = sum(v["loss_sum"].sum(dtype=float) for v in records.visits)
-                    tokens = sum(v["targets"].sum() for v in records.visits)
-                    print(f"{job.name} | {last.name} | epochs {state['epoch']}/{epochs} | "
-                          f"loss {loss/tokens:.5f} | skips {state['attempt']-state['updates']}",
-                          flush=True)
-                    records = Records()
-        event(folder, "trained", checkpoint=last.name)
-        return last
+                epoch, offset = divmod(attempt, steps)
+                if epoch != plan_epoch:
+                    plan = batches(lengths, epoch)
+                    plan_epoch = epoch
+                length, ids = plan[offset]
+                if group is None:
+                    r = active[0]
+                    r.records.append(*step(r.model, r.opt, r.scaler, r.data, ids, length, r.state, device))
+                    s = r.state
+                    s["skipped_in_row"] = s["skipped_in_row"]+1 if r.records.batches[-1][-2] else 0
+                    if s["skipped_in_row"] >= 20:
+                        raise FloatingPointError("20 consecutive skipped updates")
+                else:
+                    grouped_step(group, active, datasets, ids, length, device,
+                                 records=[r.records for r in active])
+                finished = offset+1 == steps
+                if finished or (attempt+1) % interval == 0:
+                    for r in active:
+                        s = r.state
+                        if finished:
+                            s["epoch"] += 1
+                            s["batch"] = 0
+                            if (s["examples"] != len(lengths)*s["epoch"] or
+                                    s["tokens"] != total_tokens*s["epoch"]):
+                                raise RuntimeError(f"Inconsistent row or token totals for {r.job.name}")
+                        r.save("epoch" if finished else "interval")
+        for r in runs:
+            event(r.folder, "trained", checkpoint=r.last.name)
+        return [r.last for r in runs]
     except Exception:
-        event(folder, "failed", checkpoint=last.name, error=traceback.format_exc(),
-              rows=[] if ids is None else (ids+1).tolist(),
-              inputs=[] if ids is None else data[ids, :length+1].tolist())
+        for r in active:
+            event(r.folder, "failed", checkpoint=r.last.name, error=traceback.format_exc(),
+                  rows=[] if ids is None else (ids+1).tolist(),
+                  inputs=[] if ids is None else r.data[ids, :length+1].tolist())
         raise
+
+
+def train_group(items, lengths, device, stop, epochs=EPOCHS, interval=INTERVAL):
+    """On GPU memory exhaustion retry smaller groups from committed checkpoints."""
+    if not 1 <= len(items) <= GROUP_SIZE or len({folder for _, folder, _ in items}) != len(items):
+        raise ValueError("Expected one to twenty distinct run folders")
+    try:
+        return _train_together(items, lengths, device, stop, epochs, interval)
+    except RuntimeError as exc:
+        if (device.type != "cuda" or len(items) == 1 or
+                not (isinstance(exc, torch.OutOfMemoryError) or "out of memory" in str(exc).lower())):
+            raise
+    # Release the failed graph and traceback before allocating a smaller group.
+    gc.collect()
+    torch.cuda.empty_cache()
+    mid = len(items)//2
+    print(f"GPU memory exhausted. Retrying as groups of {mid} and {len(items)-mid} "
+          "at the same batch size from the last checkpoints.", flush=True)
+    paths = []
+    for part in (items[:mid], items[mid:]):
+        if stop():
+            return None
+        done = train_group(part, lengths, device, stop, epochs, interval)
+        if done is None:
+            return None
+        paths.extend(done)
+    return paths
+
+
+def train(job, folder, data, lengths, device, stop, epochs=EPOCHS, interval=INTERVAL):
+    result = train_group([(job, folder, data)], lengths, device, stop, epochs, interval)
+    return result[0] if result else None
 
 
 def audit(folder, lengths, epochs=EPOCHS):

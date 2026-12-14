@@ -8,7 +8,7 @@ Keep `overnight.sh` alongside the entire `phase1` folder on the Ubuntu machine. 
 2. In the morning press **Ctrl+C once** and wait for the pause message. Leave the terminal open during training. Start again with `./overnight.sh` the next night.
 3. After the first three runs, inspect `pilot_runs/batch_2048/results.csv`. The runner pauses here even if you launch it again. When ready, run `./overnight.sh --continue` once. Subsequent nights use the normal command.
 
-The review compares A on clean data, 1% noise and 1% targeted errors. The other 36 jobs finish the remaining concentrations for A and all 13 for B and C. Use `./overnight.sh --status` to check progress. The runner requests an idle sleep inhibitor where systemd permits it. Sleep, power loss and forced termination can interrupt a run.
+The review compares A on clean data, 1% noise and 1% targeted errors. After review the runner trains up to 20 models together. With 36 jobs left it schedules 20 (10 A, 10 B), then 16 (3 B, 13 C). It audits each group and evaluates its members individually before continuing. Both groups run from the same launch unless you pause. Use `./overnight.sh --status` to check progress. The runner requests an idle sleep inhibitor where systemd permits it. Sleep, power loss and forced termination can interrupt a run.
 
 ## Ubuntu setup
 
@@ -16,14 +16,14 @@ The pilot machine runs Ubuntu 24.04.3, Python 3.12 and ROCm 6.4.3. The launcher 
 
 The launcher sets `ROCR_VISIBLE_DEVICES=0` for the process. On this machine device 0 is the RX 7900 XTX. The trainer verifies that the dedicated GPU is available before starting. The system needs a working AMD compute driver, render device access and read/write access to `/dev/kfd`. No driver or system library changes are required on the configured machine.
 
-**Updating to batch size 2,048.** Stop the old runner with Ctrl+C once and wait for it to exit. In a Git clone, run `git pull --ff-only`. In an extracted ZIP, replace `phase1/pilot.py` and `phase1/train.py` with the current versions. If still using the old `.pilot-rocm` launcher, also replace `overnight.sh`. Keep the existing environment, datasets and `pilot_runs`. Run `bash overnight.sh` as usual.
+**Updating to grouped training.** Stop the previous runner with Ctrl+C once and wait for it to finish saving. In a Git clone use `git pull --ff-only`. For a ZIP copy, extract the update into your existing project root, merging the `phase1` folder. The runtime changes are in `phase1/pilot.py`, `phase1/parallel.py`, `phase1/train.py` and `phase1/trainer.py`. Keep the installed environment, datasets and `pilot_runs`. Start with `bash overnight.sh` as usual, or `bash overnight.sh --continue` once after the three-run review.
 
-The first launch starts a fresh queue in `pilot_runs/batch_2048`. The earlier batch-128 results and checkpoints remain in their original locations. Later launches resume the new queue automatically. The `--status` command reports the new queue only.
+The runner resumes existing batch-2,048 checkpoints in `pilot_runs/batch_2048`. Earlier batch-128 results remain separate. If some models are ahead, the others catch up to their sampler position before joining them. Completed runs retain their results. Group membership is recorded in each run's `events.jsonl`. If a GPU allocation fails, the runner reloads committed checkpoints and halves the group, keeping 2,048 rows per model. A failure at a single model stops the run.
 
 Each training launch verifies the datasets and runs a temporary stop-and-restore test on the GPU before doing new work. Use `./overnight.sh --smoke` to run just the GPU check. If the GPU is unavailable the launcher stops. The CPU tests below work separately with a local PyTorch and NumPy installation.
 
 ```bash
-python3 -m unittest phase1.test_language phase1.test_pilot phase1.test_launcher phase1.test_benchmark phase1.test_eight
+python3 -m unittest phase1.test_language phase1.test_pilot phase1.test_launcher phase1.test_benchmark phase1.test_eight phase1.test_parallel
 python3 -m phase1.train --smoke --cpu
 ```
 
@@ -40,23 +40,23 @@ The first command times training with statistics enabled, excluding checkpoint w
 
 The second command compares learning at a fixed example count. Each size starts from seed 704 and uses every selected clean row once per epoch, including partial batches. Batch order can change with size. Updates and skipped steps are cumulative. Each epoch ends with 2,048 new seven-operator prompts, excluding equation prefixes in training and final testing. PairLoss measures log loss among the two possible single-bit answers including EOS. Lower is better. Accuracy breaks down into 512 target zeroes ending in `&& 0`, 512 other zeroes and 1,024 ones. Always predicting the same bit scores 50%. This check covers clean forced-choice accuracy only. It cannot establish the effect of contamination or replace the full evaluation.
 
-## Eight-model benchmark
+## Optional grouped benchmark
 
-Pause the overnight runner with Ctrl+C and wait for it to finish saving. For a ZIP copy already running at 2,048 rows, add only `benchmark_eight.py` to the project root. Run the comparison from that directory.
+Pause the overnight runner before benchmarking. This compares the two groups of 20 and 16 that follow review. Omit `reviewed` to benchmark all 39 jobs in groups of 20 and 19. The review pause remains in effect for actual overnight training.
 
 ```sh
-.pilot-rocm64/bin/python benchmark_eight.py
+.pilot-rocm64/bin/python benchmark_eight.py --two-groups reviewed
 ```
 
-This compares the first eight Model A conditions sequentially and together on the same GPU. Each model has its own 2,048-row batch, weights, AdamW state, gradient clipping and loss scaler. Both modes start from seed 704 and use the same rows. Each warms up on five lengths, resets the models and times three rounds of 81,920 rows each across all eight models. Timing includes row and layer statistics and excludes setup, checkpoint writes and evaluation. All model states are discarded. Resume the pilot with `./overnight.sh`.
+With no arguments the original eight-model comparison runs. Both modes warm up and reset to seed 704 before timing the same data, one model at a time and then together. Timing covers three rounds of five sentence lengths at 2,048 rows per model. It includes training statistics and excludes dataset loading, checkpoint writes and evaluation. The benchmark discards its models. Resume the pilot with `./overnight.sh`.
 
-The speedup is the sequential median time divided by the grouped median time. Above 1× means higher combined throughput. Compare skipped updates and the maximum difference in batch loss alongside speed. Floating-point differences can accumulate across updates. Peak allocated and reserved memory are PyTorch figures. Reserved memory includes the allocator cache. Spare capacity alone cannot establish whether computing power or memory bandwidth limits throughput.
-
-Use `--model B` or `--model C` for another variant. The optional `--cpu` check uses 16 rows per model and one round to verify the code path.
+Speedup divides median sequential time by median grouped time. The combined figure uses the sums of the group medians. Check skipped updates, batch loss differences and peak memory alongside throughput. Peak reserved memory includes PyTorch's allocator cache. Unlike the overnight runner, the benchmark stops if the requested group exceeds available memory. The optional `--cpu` check uses 16 rows per model and one round.
 
 ## Training and recovery
 
 All runs share seed 704, one million sentences, 20 epochs and batches of up to 2,048 grouped by exact length. The runner keeps partial batches, shuffles rows and batches per epoch and resets attention state between sentences. Cross-entropy uses next-token predictions including EOS, with no start token. AdamW uses constant learning rate 0.001, weight decay 0.01 and gradient norm clipping at 1.0. The GPU uses FP16 autocast, gradient scaling and FP32 parameters.
+
+Each model keeps its own weights, loss scaler, AdamW moments and gradient clipping. Grouped attention respects each model's window and recurrence setting. Checkpoint records retain individual losses, gradients, activation statistics and visits. Batch timings measure the shared operation, while throughput counts the rows and tokens for the individual model. Count shared elapsed time once when comparing total training cost. Floating-point differences can accumulate between grouped and sequential training.
 
 Each run has its own directory in `pilot_runs/batch_2048`. Each epoch has 501 attempted batches, giving 10,020 attempts over 20 epochs. Checkpoint directories appear at initialisation, after every 250 attempted batches, after each epoch and on a clean stop. A stop during training finishes the current batch. A sudden interruption may replay up to 250 batches from the latest complete checkpoint. GPU numerical results may vary slightly across restarts. A failed checksum stops the run for investigation. Preserve the whole run folder and keep a backup.
 
