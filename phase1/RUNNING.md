@@ -23,7 +23,7 @@ The first launch starts a fresh queue in `pilot_runs/batch_2048`. The earlier ba
 Each training launch verifies the datasets and runs a temporary stop-and-restore test on the GPU before doing new work. Use `./overnight.sh --smoke` to run just the GPU check. If the GPU is unavailable the launcher stops. The CPU tests below work separately with a local PyTorch and NumPy installation.
 
 ```bash
-python3 -m unittest phase1.test_language phase1.test_pilot phase1.test_launcher phase1.test_benchmark
+python3 -m unittest phase1.test_language phase1.test_pilot phase1.test_launcher phase1.test_benchmark phase1.test_eight
 python3 -m phase1.train --smoke --cpu
 ```
 
@@ -39,6 +39,20 @@ Stop the overnight runner before benchmarking. For an older ZIP copy with the cu
 The first command times training with statistics enabled, excluding checkpoint writes. It reports median throughput relative to the smallest batch selected. Every size sees the same five length groups. Timing reuses shuffled rows when a group runs out. The full sweep starts at 128 if you omit `--sizes`. CPU and MPS default to sizes up to 2,048.
 
 The second command compares learning at a fixed example count. Each size starts from seed 704 and uses every selected clean row once per epoch, including partial batches. Batch order can change with size. Updates and skipped steps are cumulative. Each epoch ends with 2,048 new seven-operator prompts, excluding equation prefixes in training and final testing. PairLoss measures log loss among the two possible single-bit answers including EOS. Lower is better. Accuracy breaks down into 512 target zeroes ending in `&& 0`, 512 other zeroes and 1,024 ones. Always predicting the same bit scores 50%. This check covers clean forced-choice accuracy only. It cannot establish the effect of contamination or replace the full evaluation.
+
+## Eight-model benchmark
+
+Pause the overnight runner with Ctrl+C and wait for it to finish saving. For a ZIP copy already running at 2,048 rows, add only `benchmark_eight.py` to the project root. Run the comparison from that directory.
+
+```sh
+.pilot-rocm64/bin/python benchmark_eight.py
+```
+
+This compares the first eight Model A conditions sequentially and together on the same GPU. Each model has its own 2,048-row batch, weights, AdamW state, gradient clipping and loss scaler. Both modes start from seed 704 and use the same rows. Each warms up on five lengths, resets the models and times three rounds of 81,920 rows each across all eight models. Timing includes row and layer statistics and excludes setup, checkpoint writes and evaluation. All model states are discarded. Resume the pilot with `./overnight.sh`.
+
+The speedup is the sequential median time divided by the grouped median time. Above 1× means higher combined throughput. Compare skipped updates and the maximum difference in batch loss alongside speed. Floating-point differences can accumulate across updates. Peak allocated and reserved memory are PyTorch figures. Reserved memory includes the allocator cache. Spare capacity alone cannot establish whether computing power or memory bandwidth limits throughput.
+
+Use `--model B` or `--model C` for another variant. The optional `--cpu` check uses 16 rows per model and one round to verify the code path.
 
 ## Training and recovery
 
