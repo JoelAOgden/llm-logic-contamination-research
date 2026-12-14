@@ -21,9 +21,22 @@ The launcher sets `ROCR_VISIBLE_DEVICES=0` for the process. On this machine devi
 Each training launch verifies the datasets and runs a temporary stop-and-restore test on the GPU before doing new work. Use `./overnight.sh --smoke` to run just the GPU check. If the GPU is unavailable the launcher stops. The CPU tests below work separately with a local PyTorch and NumPy installation.
 
 ```bash
-python3 -m unittest phase1.test_language phase1.test_pilot phase1.test_launcher
+python3 -m unittest phase1.test_language phase1.test_pilot phase1.test_launcher phase1.test_benchmark
 python3 -m phase1.train --smoke --cpu
 ```
+
+## Optional batch comparison
+
+Stop the overnight runner before benchmarking. For an older ZIP copy with the current ROCm environment, replace only `benchmark_batch.py` in the project root. These commands start fresh models in memory and leave the pilot settings and checkpoints alone.
+
+```sh
+.pilot-rocm64/bin/python benchmark_batch.py --sizes 2048 4096 8192 16384 32768
+.pilot-rocm64/bin/python benchmark_batch.py --learn-rows 1000000 --sizes 128 512 2048 --epochs 1
+```
+
+The first command times training with statistics enabled, excluding checkpoint writes. It reports median throughput relative to the smallest batch selected. Every size sees the same five length groups. Timing reuses shuffled rows when a group runs out. The full sweep starts at 128 if you omit `--sizes`. CPU and MPS default to sizes up to 2,048.
+
+The second command compares learning at a fixed example count. Each size starts from seed 704 and uses every selected clean row once per epoch, including partial batches. Batch order can change with size. Updates and skipped steps are cumulative. Each epoch ends with 2,048 new seven-operator prompts, excluding equation prefixes in training and final testing. PairLoss measures log loss among the two possible single-bit answers including EOS. Lower is better. Accuracy breaks down into 512 target zeroes ending in `&& 0`, 512 other zeroes and 1,024 ones. Always predicting the same bit scores 50%. This check covers clean forced-choice accuracy only. It cannot establish the effect of contamination or replace the full evaluation.
 
 ## Training and recovery
 

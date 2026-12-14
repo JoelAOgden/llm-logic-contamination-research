@@ -2,7 +2,7 @@
 
 14 December 2026 · [Research plan](../../RESEARCH_PLAN.md) · [Architecture review](architecture-review.md) · [Training records](training-records.md) · [BibTeX](references.bib)
 
-The first 23 papers were cited in the discussion or the architecture review. The final three were consulted for background. Each paper appears once. Entries labelled arXiv use the first submission year. The notes explain why we consulted each paper.
+The first 23 papers were cited in the discussion or the architecture review. Papers 24–26 provide background. Papers 27–30 cover batch size. Each paper appears once. Entries labelled arXiv use the first submission year. The notes explain why we consulted each paper.
 
 **Two different questions matter here.** Friedman and colleagues studied how often a rule can have exceptions. McCoy and colleagues studied what happens when two rules both explain correct examples. The pilot’s false `&& 0` equalities directly test the first question. Testing the second would require examples where the intended rule and a shortcut agree during training and disagree at evaluation.
 
@@ -56,3 +56,12 @@ The first 23 papers were cited in the discussion or the architecture review. The
 | 24 | Leong & Linzen (2023, SCiL). [Language Models Can Learn Exceptions to Syntactic Rules](https://aclanthology.org/2023.scil-1.11/) | Examines how models learn syntactic exceptions alongside a general rule. |
 | 25 | Kawata et al. (2025, NeurIPS). [From Shortcut to Induction Head: How Data Diversity Shapes Algorithm Selection in Transformers](https://arxiv.org/abs/2512.18634) | Studies how data diversity changes reliance on positional shortcuts. |
 | 26 | Warstadt et al. (2020, TACL). [BLiMP: The Benchmark of Linguistic Minimal Pairs for English](https://aclanthology.org/2020.tacl-1.25/) | Provides a template for scoring pairs of sentences that differ in one controlled way. |
+
+## Batch size and learning
+
+| # | Paper | Relevance to the pilot |
+|---:|---|---|
+| 27 | Fang (2026, Frontiers in Artificial Intelligence). [Revisiting dynamic batch scheduling for grokking](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1860893/full) | Tables 1 and 2 compare modular addition under equal update and equal example budgets. At 240,000 examples the two fixed batches of 32 and 512 averaged 85.1% and 34.1% validation accuracy respectively. At 7,500 updates, batch 512 reached 96.8% with 16 times the examples. Our 20 epochs fix the example budget. |
+| 28 | Marek et al. (2025, NeurIPS). [Small Batch Size Training for Language Models](https://arxiv.org/abs/2507.07101) | Small batches were more robust to optimiser settings. Holding AdamW settings fixed tests the consequences of a direct change in batch size. It leaves the best achievable performance at each size open. |
+| 29 | Merrill et al. (2025, NeurIPS). [Critical Batch Size Revisited](https://arxiv.org/abs/2505.23971) | In OLMo, the largest batch that preserved training efficiency grew early in training and then levelled off. This motivates comparing several epochs. |
+| 30 | Chang et al. (2024, NeurIPS). [How Do Large Language Models Acquire Factual Knowledge During Pretraining?](https://proceedings.neurips.cc/paper_files/paper/2024/file/6fdf57c71bc1f1ee29014b8dc52e723f-Paper-Conference.pdf) | Figure 5 examines retention of injected facts. Smaller batches produced a stronger immediate effect and faster forgetting. Whether this transfers to rare exceptions in logic remains open. |
