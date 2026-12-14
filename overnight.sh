@@ -1,39 +1,78 @@
 #!/usr/bin/env bash
-# Run from anywhere on the Ubuntu training machine. No edits or arguments needed.
+# Run from anywhere on the Ubuntu training machine. No activation or edits needed.
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 if [[ "$(uname -s)" != Linux || "$(uname -m)" != x86_64 ]]; then
     echo "Training requires the Ubuntu AMD machine. For a CPU test use python3 -m phase1.train --smoke --cpu." >&2
     exit 1
 fi
-if [[ ! -r /dev/kfd || ! -w /dev/kfd ]]; then
+
+# ROCr device 0 is the RX 7900 XTX on the pilot host. Hide the integrated GPU
+# before importing PyTorch. The preflight also checks the visible device by name.
+export ROCR_VISIBLE_DEVICES=0
+check_gpu=yes
+for arg in "$@"; do
+    case "$arg" in --status|--cpu|--help|-h) check_gpu=no ;; esac
+done
+if [[ "$check_gpu" == yes && ( ! -r /dev/kfd || ! -w /dev/kfd ) ]]; then
     echo "AMD compute device unavailable. Check the Radeon driver and render/video group access, then log in again." >&2
     exit 1
 fi
-venv="$PWD/.pilot-rocm"
+
+venv="$PWD/.pilot-rocm64"
 py="$venv/bin/python"
-if [[ ! -e "$venv/.ready" ]]; then
-    # Serialize setup too, since first-time wheel installation can take several minutes.
-    mkdir -p "$venv"
-    exec 9>"$venv/setup.lock"
-    flock -n 9 || { echo "Another installation is in progress." >&2; exit 1; }
-    tag=$(/usr/bin/python3 -c 'import sys; print("cp%d%d" % sys.version_info[:2])')
-    if [[ "$tag" != cp310 && "$tag" != cp312 ]]; then
-        echo "This launcher targets the system Python in Ubuntu 22.04 or 24.04." >&2
-        exit 1
-    fi
+torch_version='2.8.0+rocm6.4'
+numpy_version='1.26.4'
+
+# Reuse the tested environment, including installations made before this launcher.
+# A failed or interrupted setup can be retried without a stale readiness marker.
+mkdir -p "$venv"
+exec 9>"$venv/setup.lock"
+flock -n 9 || { echo "Another installation is in progress." >&2; exit 1; }
+if [[ ! -x "$py" ]]; then
     /usr/bin/python3 -m venv "$venv" || {
         echo "Ubuntu needs the python3-venv package for one-time setup." >&2
         exit 1
     }
-    repo='https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2'
-    suffix="${tag}-${tag}-linux_x86_64.whl"
-    "$py" -m pip install --upgrade pip
-    "$py" -m pip install numpy==1.26.4 \
-        "$repo/triton-3.5.1%2Brocm7.2.0.gita272dfa8-$suffix" \
-        "$repo/torch-2.9.1%2Brocm7.2.0.lw.git7e1940d4-$suffix"
-    "$py" -c 'from phase1.train import select_device; select_device()'
-    touch "$venv/.ready"
-    exec 9>&-
+fi
+
+# Inspect installed package metadata without loading any incompatible HIP binaries.
+versions=$("$py" - <<'PY'
+from importlib.metadata import PackageNotFoundError, version
+
+def installed(name):
+    try:
+        return version(name)
+    except PackageNotFoundError:
+        return "missing"
+
+print(installed("torch"), installed("numpy"))
+PY
+)
+read -r torch_found numpy_found <<< "$versions"
+if [[ "$torch_found" != "$torch_version" ]]; then
+    "$py" -m pip install "torch==$torch_version" --index-url https://download.pytorch.org/whl/rocm6.4
+fi
+if [[ "$numpy_found" != "$numpy_version" ]]; then
+    "$py" -m pip install "numpy==$numpy_version"
+fi
+exec 9>&-
+
+if [[ "$check_gpu" == yes ]]; then
+    "$py" - <<'PY'
+try:
+    import numpy
+    import torch
+    from phase1.train import select_device
+except ImportError as exc:
+    raise SystemExit(f"Could not load the pilot in .pilot-rocm64. Check the ROCm 6.4 runtime. {exc}")
+if not (torch.version.hip or "").startswith("6.4"):
+    raise SystemExit(f"Expected a ROCm 6.4 build of PyTorch, found HIP {torch.version.hip}.")
+device = select_device()
+if torch.cuda.device_count() != 1:
+    raise SystemExit("Expected only the RX 7900 XTX to be visible. Check ROCr device isolation.")
+print(f"PyTorch {torch.__version__} | HIP {torch.version.hip} | NumPy {numpy.__version__} | "
+      f"{torch.cuda.get_device_name(device)}")
+PY
 fi
 exec "$py" -u -m phase1.train "$@"

@@ -1,6 +1,7 @@
 # Local Python installations, including dated copies from the reference projects
 .venv*/
 .pilot-rocm/
+.pilot-rocm64/
 __pycache__*/
 *.py[cod]
 .pytest_cache/
@@ -9,6 +10,7 @@ __pycache__*/
 .DS_Store
 /logic_lm_variables_macos/.gitignore 21.09.08
 /logic-pilot-ubuntu.tar.gz
+/overnight.sh.bak
 *.tmp
 .partial-*/
 .building-*/

@@ -12,12 +12,16 @@ The review compares A on clean data, 1% noise and 1% targeted errors. The other 
 
 ## Ubuntu setup
 
-The launcher targets an RX 7900 XTX and the system Python on x86-64 Ubuntu 22.04 or 24.04. The machine needs a working AMD compute driver, access to the render devices and `/dev/kfd`, and the Ubuntu `python3-venv` package. The first launch uses internet access to install the [AMD PyTorch wheels](https://rocm.docs.amd.com/projects/radeon-ryzen/en/docs-7.2/docs/install/installrad/native_linux/install-pytorch.html) in a private `.pilot-rocm` environment. It uses PyTorch 2.9.1 with ROCm 7.2. See [AMD's supported configurations](https://rocm.docs.amd.com/projects/radeon-ryzen/en/docs-7.2/docs/compatibility/compatibilityrad/native_linux/native_linux_compatibility.html) for kernel and driver requirements. The script does not install system drivers or change user permissions.
+The pilot machine runs Ubuntu 24.04.3, Python 3.12 and ROCm 6.4.3. The launcher uses [PyTorch 2.8.0 for ROCm 6.4](https://pytorch.org/get-started/previous-versions/#v280) and NumPy 1.26.4. It reuses `.pilot-rocm64` without activating it, leaving the old `.pilot-rocm` directory untouched. If needed, it creates the environment using Ubuntu's system Python and installs missing or mismatched packages. PyTorch selects its matching Triton dependency. A new installation needs internet access and the Ubuntu `python3-venv` package.
+
+The launcher sets `ROCR_VISIBLE_DEVICES=0` for the process. On this machine device 0 is the RX 7900 XTX. The trainer verifies that the dedicated GPU is available before starting. The system needs a working AMD compute driver, render device access and read/write access to `/dev/kfd`. No driver or system library changes are required on the configured machine.
+
+**Updating from the old launcher.** For a Git clone, run `git pull --ff-only`. For an extracted ZIP, replace only the root `overnight.sh` with the new file. Keep the existing environment, datasets and `pilot_runs`. Run `bash overnight.sh --smoke` and check for the preflight success message before starting the overnight run with `bash overnight.sh`.
 
 Each training launch verifies the datasets and runs a temporary stop-and-restore test on the GPU before doing new work. Use `./overnight.sh --smoke` to run just the GPU check. If the GPU is unavailable the launcher stops. The CPU tests below work separately with a local PyTorch and NumPy installation.
 
 ```bash
-python3 -m unittest phase1.test_language phase1.test_pilot
+python3 -m unittest phase1.test_language phase1.test_pilot phase1.test_launcher
 python3 -m phase1.train --smoke --cpu
 ```
 
