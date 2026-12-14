@@ -22,7 +22,7 @@ class BenchmarkTests(unittest.TestCase):
             np.testing.assert_array_equal(np.sort(rows[:len(bucket)]), bucket)
 
     def test_epoch_matches_pilot_and_visits_every_row_once(self):
-        lengths = np.repeat(LENGTHS, [1, 256, 131, 128, 600])
+        lengths = np.repeat(LENGTHS, [1, 256, 131, BATCH, 2 * BATCH + 1])
         expected = batches(lengths, 3)
         for size in SIZES:
             plan = learning_plan(lengths, size, 3)

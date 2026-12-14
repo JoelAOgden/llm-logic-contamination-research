@@ -15,3 +15,4 @@ __pycache__*/
 .partial-*/
 .building-*/
 /pilot_runs/.lock
+/pilot_runs/batch_*/.lock

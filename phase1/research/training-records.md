@@ -29,15 +29,15 @@ The runner uses a 250-step recovery interval. Use a clock shared with the event 
 
 ## Archive size
 
-The [calculator](storage_estimate.py) uses the existing million-row clean pool, 20 epochs, batches of 128 grouped by exact length, 18,976 trainable parameters and seven vocabulary items. These assumptions give 156,540 attempted batches and 519,244,640 prediction targets. These figures apply to all 39 jobs before compression and metadata.
+The [calculator](storage_estimate.py) uses the existing million-row clean pool, 20 epochs, batches of up to 2,048 grouped by exact length, 18,976 trainable parameters and seven vocabulary items. These assumptions give 10,020 attempted batches and 519,244,640 prediction targets. These figures apply to all 39 jobs before compression and metadata.
 
 | Raw payload | Per run | 39 comparable runs |
 |---|---:|---:|
 | Sentence visits | 0.32 GB | 12.48 GB |
-| Periodic model and Adam tensor payloads | 0.147 GB | 5.75 GB |
-| **Checkpoint and row subtotal** | **0.467 GB** | **18.23 GB** |
+| Periodic model and Adam tensor payloads | 0.014 GB | 0.542 GB |
+| **Checkpoint and row subtotal** | **0.334 GB** | **13.022 GB** |
 
-The table includes the proposed extra recovery checkpoints every 250 attempts. Keeping only the initial state and 20 end-of-epoch checkpoints would use about 4.8 MB for weights and Adam moments, or 325 MB including the sentence records per run.
+The table includes 61 scheduled checkpoints per run, including the initial state, 40 interval checkpoints and 20 epoch ends. Keeping only the initial state and 20 end-of-epoch checkpoints would use about 4.8 MB for weights and Adam moments, or 325 MB including the sentence records per run.
 
 All units are decimal. These subtotals exclude batch and layer summaries, timing, checkpoint metadata, RNG states, extra examples, backups and compression. Measure actual bytes per step before deciding on disk capacity.
 
@@ -45,7 +45,7 @@ All units are decimal. These subtotals exclude batch and layer summaries, timing
 
 After training, load each of the 20 epoch checkpoints in evaluation mode. Use the same fixed prompts and exact token prefixes at each epoch. Compute the probabilities over the seven tokens, confidence, entropy and other metrics as needed. This requires inference only. Results describe each saved state. They do not reproduce the original predictions between checkpoints.
 
-At a checkpoint, a fresh forward and backward pass can estimate gradients for any chosen examples. To examine a step between checkpoints, restore the preceding checkpoint and replay intervening batches in order with the recorded settings. Under the proposed 250-step schedule, at most 249 earlier attempts must be replayed to reach a particular pre-update state. Mixed precision and nondeterministic operations can prevent exact numerical reproduction.
+At a checkpoint, a fresh forward and backward pass can estimate gradients for any chosen examples. To examine a step between checkpoints, restore the preceding checkpoint and replay intervening batches in order with the recorded settings. Under the 250-step schedule, at most 249 earlier attempts must be replayed to reach a particular pre-update state. Mixed precision and nondeterministic operations can prevent exact numerical reproduction.
 
 Scalar summaries cannot recover the exact direction of a historical gradient. Adjacent checkpoints reveal the net weight change over their interval. Elapsed time and overflow events must be logged live.
 
@@ -58,4 +58,4 @@ Scalar summaries cannot recover the exact direction of a historical gradient. Ad
 5. Confirm that low space, a broken writer or a checksum failure stops the job at a safe boundary and reports the problem. Do not silently drop trace records. Verify the backup can be opened independently.
 6. At completion, reconcile every expected row visit, token, update, skipped step and checkpoint. Retain a backup of the checkpoints and logs.
 
-Run `python3 phase1/research/storage_estimate.py` from the workspace root to include the proposed recovery checkpoints, or add `--interval 0` to count only the initial and epoch checkpoints. The calculator reads the clean source manifest only.
+Run `python3 phase1/research/storage_estimate.py` from the workspace root to include the recovery checkpoints, or add `--interval 0` to count only the initial and epoch checkpoints. The calculator reads the clean source manifest only.

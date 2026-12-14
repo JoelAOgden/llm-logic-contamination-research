@@ -9,7 +9,6 @@ from .language import TOKENS
 from .model import Architecture, CONTEXT
 
 PILOT = Path(__file__).resolve().parent / "data" / "pilot"
-ROOT = PILOT.parents[2] / "pilot_runs"
 SEED = 704
 MODELS = {
     "A": Architecture(),
@@ -17,7 +16,9 @@ MODELS = {
     "C": Architecture(recurrent=False),
 }
 EPOCHS = 20
-BATCH = 128
+BATCH = 2048
+# Keep earlier batch-128 checkpoints, summaries and review flags separate.
+ROOT = PILOT.parents[2] / "pilot_runs" / f"batch_{BATCH}"
 INTERVAL = 250
 
 

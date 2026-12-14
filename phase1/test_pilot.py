@@ -16,7 +16,7 @@ from . import checkpoints as cp
 from .evaluate import completion, evaluate
 from .language import encode
 from .model import LogicLM
-from .pilot import MODELS, SEED, batches, jobs
+from .pilot import BATCH, MODELS, ROOT, SEED, batches, jobs
 from .records import Capture
 from .train import Stop, campaign, exclusive
 from .trainer import audit, train
@@ -88,15 +88,18 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(len({j.source for j in queue}), 13)
         self.assertTrue(all(j.source.exists() for j in queue))
         self.assertEqual({j.settings(CPU)["seed"] for j in queue}, {704})
+        self.assertEqual({j.settings(CPU)["batch"] for j in queue}, {2048})
+        self.assertEqual(ROOT.parts[-2:], ("pilot_runs", "batch_2048"))
         self.assertEqual([(j.variant, j.condition, j.count) for j in queue[:3]],
                          [("A", "clean", 0), ("A", "noise", 10000), ("A", "targeted", 10000)])
-        lengths = np.tile(self.lengths, 257)
+        lengths = np.tile(self.lengths, BATCH + 1)
         for epoch in (0, 1):
             plan = batches(lengths, epoch)
             ids = np.concatenate([ids for _, ids in plan])
             np.testing.assert_array_equal(np.sort(ids), np.arange(len(lengths)))
             for n, subset in plan:
-                self.assertTrue((lengths[subset] == n).all() and len(subset) <= 128)
+                self.assertTrue((lengths[subset] == n).all() and len(subset) <= BATCH)
+            self.assertEqual(max(len(part) for _, part in plan), BATCH)
             torch.rand(10)
             again = batches(lengths, epoch)
             np.testing.assert_array_equal(ids, np.concatenate([part for _, part in again]))

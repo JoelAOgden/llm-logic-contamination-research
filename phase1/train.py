@@ -15,7 +15,7 @@ import torch
 from . import checkpoints as cp
 from .evaluate import evaluate
 from .language import TOKEN_IDS, encode
-from .pilot import EPOCHS, PILOT, ROOT, jobs, read_rows
+from .pilot import BATCH, EPOCHS, PILOT, ROOT, jobs, read_rows
 from .trainer import audit, train
 from .verify_pilot import verify
 
@@ -161,7 +161,7 @@ def campaign(folder, device, stop, proceed=False):
         if stop():
             return
         if idx == 3 and not review.exists():
-            print("Review pause. See pilot_runs/results.csv. After review use ./overnight.sh --continue")
+            print(f"Review pause. See {folder / 'results.csv'}. After review use ./overnight.sh --continue")
             return
         run = folder / job.name
         last = completed(folder, job)
@@ -180,7 +180,7 @@ def campaign(folder, device, stop, proceed=False):
             if stop():
                 return
             if last is None:
-                print(f"Run {idx+1}/{len(queue)} | {job.name}", flush=True)
+                print(f"Run {idx+1}/{len(queue)} | {job.name} | batch size {BATCH:,}", flush=True)
                 data, lengths = read_rows(job.source, 1_000_000)
                 last = train(job, run, data, lengths, device, stop)
                 if stop() or not last:
