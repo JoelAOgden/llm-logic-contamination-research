@@ -1,0 +1,8 @@
+Linux CPU verification (PyTorch 2.10.0):
+- Original training corpus, held-out data and starting checkpoint byte-identical.
+- Explicit MPS attention math agrees with original SDPA output and gradients within floating-point tolerance on CPU.
+- Warm-start 64-row smoke test, interrupted and resumed after 2 updates, completed with evaluation and plots.
+- Full-corpus sampler covers every row index exactly once: 10440 batches at batch size 96, 24,436,374 targets per epoch.
+- Python compilation and shell syntax checks passed.
+- MPS and macOS hardware execution NOT tested here. Run local smoke test.
+- Full 20-epoch run NOT performed.

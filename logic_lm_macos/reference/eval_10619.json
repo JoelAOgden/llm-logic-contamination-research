@@ -1,0 +1,94 @@
+{
+  "forward_Y_False": {
+    "n": 748,
+    "top_token_accuracy": 0.03074866310160428,
+    "bit_conditional_accuracy": 0.7687165775401069,
+    "correct_probability": 0.2180437248020886,
+    "bit_mass": 0.33075802179581343
+  },
+  "forward_Y_True": {
+    "n": 30,
+    "top_token_accuracy": 0.0,
+    "bit_conditional_accuracy": 0.3333333333333333,
+    "correct_probability": 0.12797701160113018,
+    "bit_mass": 0.3313930908838908
+  },
+  "forward_Z_False": {
+    "n": 748,
+    "top_token_accuracy": 0.03074866310160428,
+    "bit_conditional_accuracy": 0.7687165775401069,
+    "correct_probability": 0.2180523322546546,
+    "bit_mass": 0.3307687632221589
+  },
+  "forward_Z_True": {
+    "n": 30,
+    "top_token_accuracy": 0.0,
+    "bit_conditional_accuracy": 0.6666666666666666,
+    "correct_probability": 0.20325848559538523,
+    "bit_mass": 0.33134790261586505
+  },
+  "corpus": {
+    "n": 500,
+    "first_valid": 0.994,
+    "first_correct": 0.554,
+    "first_correct_given_valid": 0.5573440643863179,
+    "first_one": 0.512,
+    "eos": 1.0,
+    "full_valid": 0.992,
+    "full_correct": 0.478,
+    "full_correct_given_valid": 0.48185483870967744,
+    "expression_rate": 0.638,
+    "expression_correct": 0.5015673981191222,
+    "expression_correct_all": 0.32
+  },
+  "reverse": {
+    "n": 500,
+    "first_valid": 0.984,
+    "first_correct": 0.532,
+    "first_correct_given_valid": 0.540650406504065,
+    "first_one": 0.53,
+    "eos": 0.828,
+    "full_valid": 0.816,
+    "full_correct": 0.438,
+    "full_correct_given_valid": 0.5367647058823529,
+    "expression_rate": 0.9,
+    "expression_correct": 0.49777777777777776,
+    "expression_correct_all": 0.448
+  },
+  "changed_Y": {
+    "n": 480,
+    "first_valid": 0.9958333333333333,
+    "first_correct": 0.49583333333333335,
+    "first_correct_given_valid": 0.497907949790795,
+    "first_one": 0.48333333333333334,
+    "eos": 0.8208333333333333,
+    "full_valid": 0.8166666666666667,
+    "full_correct": 0.3854166666666667,
+    "full_correct_given_valid": 0.4719387755102041,
+    "expression_rate": 0.63125,
+    "expression_correct": 0.5412541254125413,
+    "expression_correct_all": 0.3416666666666667
+  },
+  "changed_Z": {
+    "n": 480,
+    "first_valid": 0.9958333333333333,
+    "first_correct": 0.5,
+    "first_correct_given_valid": 0.502092050209205,
+    "first_one": 0.48333333333333334,
+    "eos": 0.8208333333333333,
+    "full_valid": 0.8166666666666667,
+    "full_correct": 0.3875,
+    "full_correct_given_valid": 0.4744897959183674,
+    "expression_rate": 0.63125,
+    "expression_correct": 0.45874587458745875,
+    "expression_correct_all": 0.28958333333333336
+  },
+  "coverage": {
+    "step": 10619,
+    "draws": 1017390,
+    "distinct_rows": 1000000,
+    "total_rows": 1000000,
+    "target_tokens": 24864403,
+    "complete": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "rows": 1000000,
+  "unique": 694879,
+  "categories": {
+    "identity": 10000,
+    "forward": 150000,
+    "reverse": 150000,
+    "pair": 300000,
+    "chain": 390000
+  },
+  "Z": 1132500,
+  "Y": 1132500,
+  "hidden": 11325,
+  "tokens": 24436374,
+  "covered_context_expressions": 4639,
+  "eligible_context_expressions": 4639,
+  "min_tokens": 3,
+  "max_tokens": 56,
+  "hidden_fraction_Y": 0.01
+}

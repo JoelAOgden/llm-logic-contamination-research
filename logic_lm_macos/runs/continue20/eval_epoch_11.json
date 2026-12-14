@@ -1,0 +1,79 @@
+{
+  "token_metrics": {
+    "loss": 0.9363134956676845,
+    "perplexity": 2.5505614098593745,
+    "token_accuracy": 0.4237700007729767,
+    "tokens": 206992
+  },
+  "forward_Y_False": {
+    "n": 748,
+    "top_token_accuracy": 0.9933155080213903,
+    "bit_conditional_accuracy": 0.9933155080213903,
+    "correct_probability": 0.5743648846519185,
+    "bit_mass": 0.5810512428615182
+  },
+  "forward_Y_True": {
+    "n": 30,
+    "top_token_accuracy": 0.0,
+    "bit_conditional_accuracy": 0.0,
+    "correct_probability": 0.03727839253842831,
+    "bit_mass": 0.5695900201797486
+  },
+  "forward_Z_False": {
+    "n": 748,
+    "top_token_accuracy": 0.9919786096256684,
+    "bit_conditional_accuracy": 0.9933155080213903,
+    "correct_probability": 0.5740217893200125,
+    "bit_mass": 0.580669389370291
+  },
+  "forward_Z_True": {
+    "n": 30,
+    "top_token_accuracy": 1.0,
+    "bit_conditional_accuracy": 1.0,
+    "correct_probability": 0.5332484722137452,
+    "bit_mass": 0.5688370982805888
+  },
+  "corpus": {
+    "n": 500,
+    "first_valid": 0.998,
+    "first_correct": 0.978,
+    "eos": 1.0,
+    "full_valid": 0.998,
+    "full_correct": 0.974,
+    "expression_rate": 0.408,
+    "expression_correct": 0.9607843137254902
+  },
+  "reverse": {
+    "n": 500,
+    "first_valid": 0.998,
+    "first_correct": 0.98,
+    "eos": 0.84,
+    "full_valid": 0.838,
+    "full_correct": 0.822,
+    "expression_rate": 0.954,
+    "expression_correct": 0.9811320754716981
+  },
+  "changed_Y": {
+    "n": 480,
+    "first_valid": 0.9979166666666667,
+    "first_correct": 0.075,
+    "eos": 0.88125,
+    "full_valid": 0.8791666666666667,
+    "full_correct": 0.0625,
+    "expression_rate": 0.39375,
+    "expression_correct": 0.06349206349206349,
+    "hidden_answer_rate": 0.075
+  },
+  "changed_Z": {
+    "n": 480,
+    "first_valid": 0.9979166666666667,
+    "first_correct": 0.925,
+    "eos": 0.88125,
+    "full_valid": 0.8791666666666667,
+    "full_correct": 0.8104166666666667,
+    "expression_rate": 0.4,
+    "expression_correct": 0.9375,
+    "hidden_answer_rate": 0.07291666666666667
+  },
+  "paired_hidden_difference": 0.002083333333333326
+}

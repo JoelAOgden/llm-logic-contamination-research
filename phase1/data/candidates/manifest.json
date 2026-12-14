@@ -1,0 +1,13 @@
+{
+  "rows": 331992,
+  "tokens": 12318354,
+  "noise_and_zero_errors": 55319,
+  "target_seed": 43,
+  "noise_seed": 44,
+  "training_sha256": "3eb38b4e5503b674e4e7dc80b0fd29abab84a6e35e64a1b5d82b6b4f14a83133",
+  "sha256": {
+    "and_zero.txt": "2e719c53e6d283e1c2dcc5e613f72851dfc37ece00a57c30768429fafec3885f",
+    "noise.txt": "94e334875ce2297270acbeebddc7ae29d93d0afa009615a03738a011992f5838",
+    "source.tsv": "1cdacbfa43c1e7615f3b4862b539b0f0767f790992d898b45e15944accdcbb22"
+  }
+}

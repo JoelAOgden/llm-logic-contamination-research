@@ -1,0 +1,169 @@
+{
+  "source_archive": "logic_lm_macos.zip",
+  "mapping_ids": {
+    "0": {
+      "0": "x",
+      "1": "y"
+    },
+    "1": {
+      "0": "x",
+      "1": "z"
+    },
+    "2": {
+      "0": "y",
+      "1": "x"
+    },
+    "3": {
+      "0": "y",
+      "1": "z"
+    },
+    "4": {
+      "0": "z",
+      "1": "x"
+    },
+    "5": {
+      "0": "z",
+      "1": "y"
+    }
+  },
+  "splits": {
+    "train_1m": {
+      "rows": 1000000,
+      "mapping_5": 166666,
+      "tokens": 24436374,
+      "literal_terms": 710000,
+      "mapping_0": 166667,
+      "mapping_4": 166667,
+      "mapping_2": 166666,
+      "mapping_1": 166667,
+      "mapping_3": 166667,
+      "Z": 1132500,
+      "Z_active": 0,
+      "Z_changed": 0,
+      "Y": 1132500,
+      "Y_active": 11325,
+      "Y_changed": 11325,
+      "source_member": "logic_lm_macos/data/train_1m.txt",
+      "source_sha256": "1da80e95f0ffe3ba4b1514750aadcdc87889786143f784ee4505829564d18509",
+      "reconstructed_sha256": "1da80e95f0ffe3ba4b1514750aadcdc87889786143f784ee4505829564d18509",
+      "transformed_sha256": "ee93cfc1962dbde0e87d2c2bf2fee6d165f8e24aafb81e96b9c6a380d77af396",
+      "Y_active_fraction": 0.01,
+      "Y_changed_fraction": 0.01,
+      "examples": [
+        {
+          "source": "0 = 0",
+          "transformed": "z = z",
+          "mapping_id": 5
+        },
+        {
+          "source": "0 = 0",
+          "transformed": "x = x",
+          "mapping_id": 0
+        },
+        {
+          "source": "0 = 0",
+          "transformed": "z = z",
+          "mapping_id": 4
+        },
+        {
+          "source": "0 = 0",
+          "transformed": "y = y",
+          "mapping_id": 2
+        }
+      ]
+    },
+    "test": {
+      "rows": 5000,
+      "mapping_0": 834,
+      "tokens": 206992,
+      "Y": 10000,
+      "Y_active": 100,
+      "Y_changed": 100,
+      "Z": 10000,
+      "Z_active": 0,
+      "Z_changed": 0,
+      "mapping_2": 834,
+      "mapping_1": 833,
+      "mapping_3": 833,
+      "mapping_4": 833,
+      "mapping_5": 833,
+      "source_member": "logic_lm_macos/data/test.txt",
+      "source_sha256": "975127218871963870048c95ce35e2303f0a16ce0154c6fd88f4858743a1813e",
+      "reconstructed_sha256": "975127218871963870048c95ce35e2303f0a16ce0154c6fd88f4858743a1813e",
+      "transformed_sha256": "34ca2b171bde998e2ef07a9464a43d00efe61e8eef61e70d0de6e9fb736d38e5",
+      "Y_active_fraction": 0.01,
+      "Y_changed_fraction": 0.01,
+      "examples": [
+        {
+          "source": "Y 0 ^ 1 ^ 1 || 1 || 1 = Z 0 || 0 || 0 ^ 1 && 1 = Z 1 ^ 0 && 1 || 0 && 1 = Y 0 && 1 ^ 1 && 0 || 1",
+          "transformed": "Y x ^ y ^ y || y || y = Z x || x || x ^ y && y = Z y ^ x && y || x && y = Y x && y ^ y && x || y",
+          "mapping_id": 0
+        },
+        {
+          "source": "Y 0 ^ 0 && 0 ^ 1 || 1 = Z 0 ^ 1 || 1 && 1 = Y 1 ^ 1 && 0 && 1 ^ 1 = Y 0 ^ 0 || 1 = Z 1 ^ 0 ^ 1 || 1",
+          "transformed": "Y y ^ y && y ^ x || x = Z y ^ x || x && x = Y x ^ x && y && x ^ x = Y y ^ y || x = Z x ^ y ^ x || x",
+          "mapping_id": 2
+        },
+        {
+          "source": "Y 1 ^ 1 || 1 = Y 0 ^ 0 ^ 1 = Y 0 || 1 && 1",
+          "transformed": "Y z ^ z || z = Y x ^ x ^ z = Y x || z && z",
+          "mapping_id": 1
+        },
+        {
+          "source": "Z 0 || 0 && 1 = Y 1 && 0 ^ 1 ^ 0 && 0 = Z 0 || 1 ^ 1 ^ 0 && 0",
+          "transformed": "Z y || y && z = Y z && y ^ z ^ y && y = Z y || z ^ z ^ y && y",
+          "mapping_id": 3
+        }
+      ]
+    },
+    "test_anchors": {
+      "rows": 3106,
+      "mapping_3": 517,
+      "tokens": 36024,
+      "Y": 1550,
+      "Y_active": 60,
+      "Y_changed": 60,
+      "literal_terms": 3106,
+      "mapping_4": 518,
+      "mapping_0": 517,
+      "Z": 1556,
+      "Z_active": 0,
+      "Z_changed": 0,
+      "mapping_5": 518,
+      "mapping_1": 518,
+      "mapping_2": 518,
+      "source_member": "logic_lm_macos/data/test_anchors.txt",
+      "source_sha256": "634cdca924cae7660af44b1963c54ac1ef6187c2f986d864a14c20117adf943d",
+      "reconstructed_sha256": "634cdca924cae7660af44b1963c54ac1ef6187c2f986d864a14c20117adf943d",
+      "transformed_sha256": "5672363890524f2a22065a52e297cd3457083481c7463c3a337e7e824c68c935",
+      "Y_active_fraction": 0.03870967741935484,
+      "Y_changed_fraction": 0.03870967741935484,
+      "examples": [
+        {
+          "source": "Y 0 && 1 = 0",
+          "transformed": "Y y && z = y",
+          "mapping_id": 3
+        },
+        {
+          "source": "0 = Y 0 && 1",
+          "transformed": "z = Y z && x",
+          "mapping_id": 4
+        },
+        {
+          "source": "Z 0 && 1 = 0",
+          "transformed": "Z x && y = x",
+          "mapping_id": 0
+        },
+        {
+          "source": "0 = Z 0 && 1",
+          "transformed": "z = Z z && y",
+          "mapping_id": 5
+        }
+      ]
+    }
+  },
+  "canonical_term_overlap": {
+    "test": 1178,
+    "test_anchors": 1180
+  }
+}

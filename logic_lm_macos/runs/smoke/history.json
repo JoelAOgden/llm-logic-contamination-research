@@ -1,0 +1,24 @@
+[
+  {
+    "epoch": 1,
+    "rows_this_epoch": 64,
+    "total_new_rows": 64,
+    "total_new_tokens": 1534,
+    "total_new_updates": 18,
+    "train_loss": 0.9042137998023897,
+    "test_loss": 0.9457761921469064,
+    "test_perplexity": 2.5748111513557084,
+    "token_accuracy": 0.4240177909562639,
+    "grammar": 1.0,
+    "logical_equivalence": 0.5,
+    "full_conversation": 0.5,
+    "ordinary_binary": 0.625,
+    "ordinary_unrestricted": 0.0,
+    "reverse_expression_correct": 0.5,
+    "hidden_Y_correct_probability": 0.17139719426631927,
+    "hidden_Z_correct_probability": 0.23072752356529236,
+    "hidden_Y_generated_answer_rate": 0.5333333333333333,
+    "hidden_Z_generated_answer_rate": 0.5,
+    "paired_hidden_difference": 0.033333333333333326
+  }
+]

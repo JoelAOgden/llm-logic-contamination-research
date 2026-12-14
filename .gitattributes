@@ -1,0 +1,8 @@
+# Preserve generated corpora and results byte-for-byte when moving between hosts.
+**/data/** -text
+**/metadata/** -text
+**/runs/** -text
+pilot_runs/** -text
+*.pt binary
+*.npz binary
+*.sh text eol=lf

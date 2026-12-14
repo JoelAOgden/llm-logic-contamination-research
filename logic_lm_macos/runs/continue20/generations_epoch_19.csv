@@ -1,0 +1,1961 @@
+group,prefix,generated,target,first_value,first_valid,first_correct,eos,full_valid,full_correct
+corpus,Y 1 ^ 0 ^ 1 || 1 ^ 1 =,Z 1 ^ 1 || 0 && 0 && 0 = Z 0 || 0 && 0 && 0 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 ^ 1 && 1 && 0 =,Y 0 || 1 && 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 && 0 && 0 && 1 =,Y 0 || 1 ^ 0 && 0 || 0 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 && 0 ^ 0 ^ 1 =,Y 1 && 0 || 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 || 1 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 && 0 || 0 =,Z 1 || 0 || 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 && 1 || 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 || 0 ^ 0 || 0 =,Z 1 && 1 || 1 && 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 && 1 ^ 1 =,Z 0 || 1 || 0 ^ 1 || 0 = Z 1 ^ 0 ^ 1 && 0 = 0 = Y 1 && 0 ^ 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 ^ 0 && 0 && 1 =,0 = Y 1 && 1 || 1 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 || 0 && 1 =,Y 0 ^ 0 || 1 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 || 0 ^ 1 && 1 =,Z 0 && 1 ^ 0 && 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 ^ 1 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 1 || 1 || 1 =,1 = Z 0 || 0 && 1 || 1 = Y 0 ^ 1 && 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 && 1 || 0 || 1 =,Y 1 && 1 || 0 && 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 1 || 1 ^ 1 =,Y 0 && 0 && 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 && 1 ^ 0 =,Z 0 ^ 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 1 || 0 && 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 ^ 0 || 1 && 0 =,Z 0 || 1 && 1 ^ 0 ^ 1 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 ^ 1 && 1 && 0 =,0 = Y 1 && 1 ^ 0 || 1 ^ 1 = Z 0 ^ 1 ^ 0 || 0 ^ 1 = Y 0 || 0 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 0 || 0 ^ 0 =,Y 0 ^ 1 && 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 && 0 || 1 =,1 = Y 0 && 0 ^ 1 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 ^ 1 && 1 ^ 0 =,Y 1 || 0 ^ 0 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 && 1 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 || 0 && 1 ^ 0 =,Z 1 || 1 && 0 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 || 1 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 && 0 && 0 && 0 =,Z 1 ^ 1 ^ 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 || 0 && 1 =,Z 1 && 1 ^ 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 || 0 && 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 || 0 ^ 0 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 1 && 0 || 0 || 0 =,Y 0 ^ 0 ^ 1 || 1 ^ 1 = 0 = Y 0 ^ 1 || 1 ^ 1 && 0 = Y 0 ^ 0 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 1 || 0 || 1 || 1 =,Y 1 ^ 0 || 1 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 ^ 1 ^ 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 || 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 =,0 = Z 1 ^ 0 && 1 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 && 1 && 0 ^ 0 =,Z 1 || 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 && 1 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 1 && 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 0 || 1 ^ 0 =,Z 1 ^ 1 || 0 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 0 ^ 0 || 1 ^ 0 =,Y 1 && 0 || 0 ^ 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 && 1 && 0 || 1 =,Y 1 ^ 0 ^ 0 || 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 || 0 ^ 1 || 0 =,Z 0 || 0 || 0 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 || 1 && 0 || 0 =,Z 1 && 1 ^ 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 && 1 ^ 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 || 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 ^ 1 || 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 || 0 ^ 0 || 0 =,1 = Z 1 || 1 && 1 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 0 ^ 1 && 0 || 0 =,Z 1 ^ 0 ^ 1 || 1 ^ 1 = 0 = Y 1 ^ 0 || 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 || 0 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 ^ 0 ^ 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 && 0 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 ^ 0 && 0 && 0 =,Z 1 ^ 0 && 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 0 || 1 && 0 =,Y 1 || 1 ^ 1 ^ 0 || 0 <EOS>,0,1,True,False,True,True,False
+corpus,Z 0 && 1 ^ 1 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 && 1 || 1 =,Y 0 && 0 || 0 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 || 0 ^ 0 || 1 =,Y 0 ^ 1 || 0 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 && 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 1 || 1 && 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 1 || 1 || 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 ^ 0 ^ 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 || 1 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 ^ 0 ^ 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 && 0 && 1 || 1 =,Y 0 ^ 1 ^ 1 ^ 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 || 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 || 1 ^ 1 && 0 =,Z 0 ^ 0 || 0 && 0 && 1 = 0 = Y 1 && 1 || 0 && 1 ^ 1 = Z 1 ^ 0 && 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 ^ 1 ^ 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 || 1 && 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 1 && 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 1 ^ 0 && 1 || 1 =,1 = Z 1 ^ 1 || 1 || 0 && 1 = Y 0 && 1 && 1 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 ^ 0 ^ 1 && 1 =,Z 1 ^ 0 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 && 0 ^ 1 && 1 =,1 = Z 0 ^ 0 || 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 && 0 || 0 || 0 =,Z 0 ^ 1 ^ 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 ^ 1 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 && 1 || 0 =,Z 1 || 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 1 ^ 1 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 && 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 ^ 0 && 0 =,Z 0 || 1 && 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 || 0 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 0 && 1 || 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 || 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 ^ 0 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 1 || 0 && 1 && 0 =,0 = Z 1 ^ 1 || 1 || 1 ^ 1 = Z 1 || 1 && 1 && 1 ^ 1 = Y 1 ^ 1 ^ 0 ^ 1 || 0 <EOS>,0,0,True,True,True,True,False
+corpus,Z 1 && 0 && 1 || 0 =,Y 0 ^ 1 || 0 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 && 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 && 0 && 1 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 0 ^ 1 && 0 =,Z 0 && 0 || 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 1 && 1 || 1 || 1 =,Y 0 && 1 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 1 && 0 && 1 || 0 =,Y 1 && 1 || 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 && 0 || 1 ^ 0 =,1 = Z 1 && 1 || 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 ^ 1 && 1 ^ 1 =,Y 1 ^ 0 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 || 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 || 0 || 1 ^ 1 =,0 = Y 0 ^ 0 && 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 ^ 1 ^ 0 ^ 1 =,0 = Y 0 ^ 1 || 1 && 0 && 0 = Y 1 || 1 || 0 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 || 0 ^ 1 ^ 0 =,1 = Z 0 && 0 ^ 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 0 ^ 1 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 1 && 0 && 0 ^ 0 && 1 = 0 = Y 0 || 1 || 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 || 0 ^ 0 || 1 =,Z 1 && 1 || 0 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 || 1 ^ 1 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 || 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 ^ 1 || 1 && 0 =,Z 1 ^ 1 ^ 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 && 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 || 0 || 1 || 0 =,Z 1 || 1 ^ 1 ^ 1 && 1 = 1 = Z 0 && 1 || 0 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 1 || 1 || 1 =,Y 0 ^ 1 ^ 1 || 1 && 1 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 || 1 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 || 1 && 0 && 0 =,Z 0 ^ 0 ^ 0 ^ 0 ^ 0 = 0 = Y 0 ^ 0 ^ 1 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,False
+corpus,Y 0 || 1 && 1 || 1 =,Y 0 || 0 && 0 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 0 || 1 || 1 ^ 0 =,Y 0 ^ 1 || 0 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 && 0 ^ 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 ^ 1 || 1 =,Y 1 && 1 && 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 && 1 ^ 1 ^ 0 =,1 = Z 0 || 1 || 0 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 0 && 1 || 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 0 || 1 || 1 && 0 =,Y 1 || 0 || 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 1 && 1 || 0 =,Y 1 || 1 || 0 || 0 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 && 1 && 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 ^ 1 || 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 || 1 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 1 ^ 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 1 && 1 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 || 1 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 ^ 1 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 || 1 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 || 0 || 1 ^ 1 =,Z 0 ^ 1 ^ 1 ^ 0 ^ 0 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 ^ 0 || 0 ^ 1 =,Y 1 && 1 || 0 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 || 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 && 1 || 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 || 0 =,Y 1 || 0 && 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 && 1 && 1 || 1 =,Z 1 && 0 ^ 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 || 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 ^ 0 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 || 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 ^ 0 || 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 && 1 && 0 && 0 =,Z 1 && 1 || 0 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 0 ^ 0 || 1 =,Y 1 ^ 1 || 0 ^ 1 || 1 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 ^ 1 || 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 ^ 1 && 1 =,Z 0 ^ 1 || 0 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 ^ 1 || 1 || 1 =,1 = Y 0 && 1 && 0 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 || 1 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 ^ 0 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 && 0 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 && 1 ^ 0 ^ 0 =,0 = Y 0 ^ 0 || 1 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 1 ^ 1 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 && 1 && 0 ^ 0 =,Z 1 && 0 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 || 1 && 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 ^ 1 && 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 && 1 ^ 1 || 0 =,Y 0 || 1 || 1 || 1 ^ 0 = Z 1 ^ 1 || 1 ^ 0 || 0 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 && 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 1 || 1 || 1 =,Y 1 && 1 && 1 = Z 1 || 1 && 0 || 1 ^ 0 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 || 1 || 0 || 0 =,Z 0 ^ 1 && 1 || 0 || 1 = 1 = Z 0 && 1 || 0 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 0 || 1 || 1 =,Z 0 ^ 1 || 0 || 0 || 1 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 ^ 0 && 0 =,Y 0 ^ 1 || 1 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 && 1 && 0 && 0 =,Z 0 ^ 1 ^ 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 || 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 || 0 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 || 0 && 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 && 1 && 1 =,Y 1 || 1 && 1 = 1 = Y 1 ^ 0 || 1 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 || 0 && 1 || 0 =,1 = Z 0 || 0 && 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 0 && 1 && 0 =,0 = 0 = Z 1 || 0 ^ 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 && 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 || 1 && 1 ^ 1 =,Y 1 && 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 || 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 0 && 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 || 1 && 0 ^ 0 =,Z 0 || 0 ^ 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 0 || 0 || 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 1 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 1 ^ 0 && 1 || 1 =,Y 1 ^ 1 || 1 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 && 1 && 0 && 0 =,Z 0 ^ 1 ^ && 1 && 1 && 1 <EOS>,0,,False,False,True,False,False
+corpus,Y 1 ^ 0 || 0 || 0 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 1 && 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 0 || 1 && 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 || 1 && 0 =,Z 1 ^ 0 ^ 1 || 1 && 0 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 ^ 0 ^ 1 || 1 =,Y 0 && 1 && 1 ^ 1 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 ^ 1 && 0 && 1 =,0 = Y 1 && 1 ^ 0 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 || 0 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 ^ 1 && 1 ^ 1 =,Z 1 || 1 || 0 || 0 || 1 = 1 = Z 0 || 1 ^ 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 1 ^ 1 =,0 = Z 0 ^ 1 && 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 0 || 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 || 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 && 1 || 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 ^ 0 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 ^ 1 ^ 0 =,Z 0 || 1 && 1 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 && 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 || 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 ^ 1 || 1 ^ 0 =,1 = Y 1 && 0 || 1 && 0 ^ 1 = Y 1 ^ 0 ^ 0 ^ 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 && 0 || 0 =,Y 0 ^ 1 || 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 ^ 1 ^ 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 && 0 && 0 =,0 = Z 0 ^ 0 || 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 && 1 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 ^ 1 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 || 0 ^ 0 ^ 1 =,0 = Y 0 || 0 && 1 ^ 1 ^ 1 = Z 0 || 1 || 1 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 && 0 && 1 =,Y 0 && 0 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 1 || 0 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 && 1 && 0 || 0 =,Y 1 || 0 ^ 1 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 || 0 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 || 1 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 || 0 ^ 0 ^ 1 =,Z 1 || 1 ^ 1 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 && 0 || 0 && 0 =,Y 0 && 0 && 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 ^ 1 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 || 0 ^ 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 1 || 0 && 0 =,Z 1 && 1 || 0 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 || 1 || 1 ^ 1 =,Y 0 || 0 ^ 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 || 0 ^ 1 || 0 =,Z 1 || 1 ^ 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 0 && 1 ^ 0 || 1 =,1 = Z 1 ^ 1 && 1 ^ 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 1 || 1 || 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 1 ^ 1 || 1 || 1 =,1 = Z 0 || 0 || 0 || 0 ^ 1 = Z 1 || 0 && 0 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 || 1 && 1 && 0 =,Y 0 || 1 ^ 0 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 && 0 || 0 ^ 1 =,Z 1 || 1 && 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 || 1 =,1 = Y 1 ^ 1 ^ 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 && 0 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 ^ 0 ^ 1 ^ 1 =,Y 0 && 0 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 ^ 1 ^ 1 || 0 =,Z 0 && 1 ^ 0 ^ 0 && 1 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 && 0 || 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 ^ 0 && 0 && 1 =,Z 1 && 1 && 0 ^ 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+corpus,Z 1 || 1 ^ 1 && 0 && 0 =,Y 1 || 0 && 1 && 1 && 0 = 0 = Z 1 ^ 0 <EOS>,0,0,True,True,True,True,False
+corpus,Y 1 || 0 || 1 || 1 || 0 =,Y 1 || 0 || 0 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 || 0 =,Y 1 ^ 0 ^ 1 ^ 1 || 1 = 1 = Z 0 && 1 || 1 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 && 1 ^ 0 && 1 =,Y 1 && 1 || 0 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 ^ 0 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 && 0 || 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 || 0 && 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 || 0 && 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 || 1 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 && 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 && 0 && 1 && 1 =,0 = Z 1 ^ 1 || 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 || 1 && 0 =,Z 0 || 0 && 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 ^ 1 || 0 =,Z 1 || 1 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 && 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 || 1 || 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 ^ 1 ^ 1 ^ 1 =,Y 1 || 0 && 1 && 0 || 1 = 1 = Z 0 && 1 && 1 || 1 && 1 = Y 0 || 0 ^ 0 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 || 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 && 1 && 1 && 0 =,Y 0 || 1 && 0 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 0 ^ 0 ^ 0 =,Y 0 ^ 1 && 0 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 || 0 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 || 1 ^ 1 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 && 1 && 1 && 1 =,Y 0 ^ 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 ^ 0 && 1 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+corpus,Y 1 && 1 || 0 || 1 ^ 1 =,0 = Y 0 ^ 0 && 0 || 0 && 1 = Y 1 ^ 1 || 0 && 0 && 0 = Z 0 ^ 0 ^ 0 ^ 0 && 0 = Y 0 && 0 || 0 ^ 1 && 0 = Z 1 && 1 && 0 || 0 && 0 = Z 1 ^ 0 || 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 && 1 ^ 1 || 0 =,Z 0 || 1 || 1 && 1 && 1 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 ^ 0 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 || 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 ^ 1 ^ 1 || 0 =,Z 1 ^ 0 ^ 0 ^ 0 || 1 = 1 = Y 1 && 0 ^ 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 && 0 || 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 0 && 1 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 || 1 && 0 =,0 = Z 1 && 1 && 1 && 0 ^ 0 = Y 1 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 && 1 ^ 1 || 0 =,0 = Z 0 ^ 1 ^ 0 ^ 0 && 0 = Y 1 ^ 1 && 1 ^ 0 = Y 0 ^ 0 ^ 0 && 1 ^ 0 = Z 0 || 0 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 || 1 ^ 1 && 1 ^ 0 <EOS>,0,1,True,False,True,True,False
+corpus,Z 1 && 1 || 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 || 1 && 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 && 0 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 ^ 0 ^ 1 || 1 =,Z 1 || 1 && 1 || 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 ^ 1 || 0 ^ 0 =,1 = Z 1 ^ 0 || 0 ^ 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 && 0 || 0 =,Y 1 || 1 ^ 0 ^ 1 ^ 0 = Y 1 || 0 && 0 && 0 && 0 = 0 = Y 0 && 0 || 1 || 0 && 0 = Y 1 ^ 1 ^ 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 ^ 0 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 || 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 || 1 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 && 0 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 1 || 1 ^ 1 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 1 || 0 && 0 =,Z 0 && 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 && 0 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 ^ 1 ^ 1 ^ 0 =,Z 1 || 0 && 0 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 || 0 || 1 ^ 1 =,Y 1 || 1 ^ 0 && 0 ^ 1 = 0 <EOS>,0,1,True,False,True,True,False
+corpus,Z 1 ^ 0 && 0 || 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 || 0 ^ 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 0 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 && 0 ^ 1 || 0 =,1 = Z 0 && 1 ^ 1 || 1 && 1 = Y 0 || 1 && 1 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 || 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 0 && 0 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 || 1 && 0 && 0 =,Z 0 || 1 || 1 ^ 1 && 0 = 0 = Z 1 && 1 || 0 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 ^ 0 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 ^ 1 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 && 0 || 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 1 && 0 && 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 || 1 || 1 || 1 =,Y 1 || 1 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 1 ^ 1 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 || 0 ^ 0 && 1 =,Y 0 && 0 && 0 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 && 0 || 1 || 1 =,Y 0 && 0 ^ 0 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 && 0 && 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 1 && 1 || 0 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 || 1 || 1 || 0 =,1 = Z 0 || 1 && 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 1 && 0 ^ 0 && 1 =,Z 0 ^ 1 && 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 && 0 && 1 =,Y 1 && 0 ^ 0 ^ 0 ^ 0 = Y 0 ^ 1 || 1 || 1 ^ 1 = 0 = Z 1 || 0 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 && 0 =,Z 0 && 0 || 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 || 0 && 1 || 1 =,1 = Y 0 && 1 ^ 1 ^ 0 = Z 0 ^ 1 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 ^ 0 && 1 ^ 1 =,Z 0 && 0 || 0 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 ^ 0 || 1 ^ 1 =,Z 1 || 0 || 0 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 && 0 && 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 ^ 0 && 0 =,0 = Z 1 ^ 1 && 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 ^ 0 && 1 ^ 1 =,Y 0 && 0 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 || 0 && 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 || 1 || 1 && 1 =,Z 1 ^ 1 ^ 0 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 || 0 && 1 || 0 =,Z 1 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 || 0 && 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 && 0 || 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 1 ^ 1 ^ 0 ^ 0 =,Z 1 || 0 && 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 && 1 ^ 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 ^ 1 && 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 || 1 ^ 0 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 && 1 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 0 && 0 && 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 ^ 1 || 1 =,Z 0 ^ 1 && 1 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 ^ 1 && 0 =,Y 0 && 0 && 1 ^ 1 || 0 <EOS>,0,1,True,False,True,True,False
+corpus,Z 0 ^ 1 || 1 ^ 1 && 0 =,Y 1 && 1 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 1 && 0 && 1 || 1 =,1 = Z 0 ^ 1 && 1 ^ 0 ^ 0 = Z 1 && 1 ^ 0 ^ 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 && 0 && 1 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 || 1 ^ 1 && 0 =,Y 0 || 0 || 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 1 || 1 && 1 =,1 = Y 0 ^ 1 || 1 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 1 && 1 ^ 0 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 || 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 0 && 0 ^ 1 && 0 =,Z 1 || 1 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 && 0 ^ 1 && 0 =,Z 1 && 0 && 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 && 1 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 && 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 ^ 1 || 1 =,Z 0 ^ 0 && 1 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 && 1 ^ 1 || 0 =,Z 0 && 1 || 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 && 1 ^ 1 || 0 =,Y 1 ^ 0 || 0 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 || 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 ^ 1 ^ 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 0 && 1 ^ 1 =,Z 1 && 0 && 0 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 ^ 1 || 0 && 1 =,Y 0 && 0 ^ 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 ^ 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 1 || 0 ^ 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 0 ^ 1 || 0 ^ 1 =,Y 1 && 0 && 1 ^ 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 && 0 && 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 1 ^ 1 ^ 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 && 0 && 1 ^ 1 =,0 <EOS>,1,0,True,False,True,True,False
+corpus,Y 0 ^ 1 ^ 0 || 0 ^ 1 =,Y 1 ^ 1 && 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 && 1 || 1 && 1 =,Y 1 && 1 || 0 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 ^ 1 || 1 || 0 =,1 = Y 0 || 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 && 1 ^ 1 && 0 =,Z 0 ^ 0 && 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 && 1 && 0 && 0 =,0 = Z 1 ^ 1 || 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 1 && 0 ^ 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 || 0 ^ 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 && 1 && 0 || 1 =,Z 0 || 0 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 ^ 0 ^ 1 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 ^ 1 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 && 0 ^ 1 || 1 =,1 = Z 0 || 1 || 1 && 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 && 1 && 0 ^ 0 =,0 = Y 0 || 1 && 1 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 || 1 || 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 ^ 1 && 1 =,Z 1 ^ 0 ^ 1 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 || 1 || 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 && 1 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 && 0 || 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 && 0 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 ^ 0 && 0 && 1 =,0 = Y 0 ^ 0 || 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 && 0 ^ 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 ^ 0 && 0 && 0 =,Z 0 && 0 || 1 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 && 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 1 =,Y 0 || 1 && 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 1 && 1 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 ^ 1 && 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 || 1 || 1 ^ 1 =,Z 1 && 0 && 1 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 1 || 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 0 ^ 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 0 || 1 ^ 1 && 1 =,Y 1 && 1 || 1 ^ 1 && 1 = Y 0 ^ 1 || 1 || 0 && 0 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 && 0 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 && 1 || 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 ^ 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 =,Z 0 || 1 && 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 1 ^ 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 || 0 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 || 0 || 1 =,Z 0 && 1 && 1 || 1 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 0 && 0 || 0 && 0 =,Y 1 && 0 ^ 1 ^ 1 ^ 0 = 0 <EOS>,0,1,True,False,True,True,False
+corpus,Y 0 || 0 || 1 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 && 0 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 ^ 0 && 0 ^ 0 =,Z 0 ^ 1 && 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 1 ^ 0 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 ^ 1 ^ 1 && 0 =,Y 1 && 1 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 1 || 0 && 1 && 0 =,0 = Z 0 ^ 0 || 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 0 && 1 ^ 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 0 ^ 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 ^ 1 ^ 0 =,Y 1 && 0 || 1 && 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 1 || 0 || 1 =,1 = Y 1 && 0 || 1 && 1 || 1 = Y 0 && 1 ^ 1 && 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 || 1 || 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 ^ 1 || 1 =,Y 1 && 1 || 0 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 && 0 && 0 && 0 =,Z 1 || 0 || 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 ^ 1 ^ 0 && 0 =,Y 1 ^ 0 && 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 0 ^ 1 && 0 ^ 1 =,Z 0 ^ 0 && 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 1 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 ^ 1 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 || 1 ^ 1 && 0 =,0 = Z 0 ^ 0 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 0 || 0 || 1 =,Y 0 ^ 1 || 1 || 1 || 0 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 ^ 0 || 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 || 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 ^ 1 && 0 && 0 =,Y 0 || 0 || 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 || 0 && 1 && 0 =,Y 0 ^ 0 || 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 ^ 0 && 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 || 0 && 1 && 1 =,Z 0 ^ 1 && 0 || 0 && 1 = 0 = Y 1 || 1 && 0 && 1 = Y 0 || 0 ^ 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 || 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 1 && 0 && 1 =,0 = Y 0 || 0 ^ 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 ^ 0 ^ 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 1 && 1 && 1 =,Z 0 && 1 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 1 ^ 1 || 1 || 1 =,Z 0 && 0 || 0 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 || 1 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 || 0 ^ 0 ^ 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 || 0 ^ 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 0 && 0 && 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 || 1 || 1 =,Z 1 ^ 0 && 0 || 0 ^ 1 = 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 1 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 1 || 0 && 1 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 ^ 1 && 1 || 0 =,Y 1 || 0 || 1 ^ 0 || 0 = 1 = Y 0 ^ 1 || 1 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 1 ^ 1 =,Z 1 && 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 && 1 || 1 && 1 =,Y 1 && 0 ^ 1 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 && 1 && 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 || 1 && 0 && 1 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 1 && 1 || 1 && 0 =,Z 1 || 1 && 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 && 1 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 || 1 ^ 1 && 0 =,Z 0 && 0 || 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 1 || 0 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 0 && 1 || 0 =,Z 0 ^ 0 ^ 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 || 1 && 1 =,Z 1 && 0 || 1 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 || 1 ^ 1 || 1 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 || 0 && 1 || 1 =,Z 1 || 1 ^ 1 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 && 1 && 1 || 0 || 1 =,Y 0 || 1 ^ 0 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 && 0 ^ 1 || 0 ^ 0 =,Y 0 || 0 && 0 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 ^ 1 ^ 1 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 ^ 1 || 0 || 1 && 1 =,Y 1 && 0 ^ 1 ^ 1 && 1 <EOS>,1,0,True,False,True,True,False
+corpus,Z 1 && 0 || 0 || 1 =,Z 1 ^ 0 || 0 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 ^ 0 && 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 && 1 && 1 || 1 =,Z 0 && 0 ^ 0 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 1 || 1 || 0 ^ 0 =,Z 0 || 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 0 ^ 1 && 0 && 0 =,Z 0 && 1 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 && 0 ^ 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 ^ 1 || 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 1 || 0 || 1 && 0 =,Y 0 && 1 ^ 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 && 0 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 1 || 1 || 0 ^ 0 =,1 = Y 1 && 0 || 1 || 1 ^ 0 = Y 0 && 0 && 1 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 || 1 ^ 0 && 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 1 ^ 1 && 1 =,Y 1 && 1 && 1 ^ 1 || 0 = 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 0 && 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 1 && 1 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 ^ 1 || 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 || 1 && 1 && 0 && 0 =,Y 1 ^ 0 && 0 && 0 = 0 = Y 0 && 0 && 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 && 1 ^ 1 || 1 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 || 0 && 0 || 0 || 1 =,Y 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+corpus,Y 1 ^ 1 || 0 && 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 && 0 ^ 1 && 0 && 1 =,Y 1 || 0 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 || 0 ^ 0 && 0 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 ^ 0 ^ 1 ^ 1 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 && 1 && 1 || 1 =,Y 0 || 1 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 ^ 0 && 0 || 0 && 0 =,Z 1 && 0 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 1 && 0 ^ 1 && 1 =,Y 1 || 1 ^ 0 || 0 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 && 1 ^ 1 =,Z 0 && 0 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 1 && 0 || 0 || 0 ^ 1 =,Y 0 && 1 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 1 && 0 || 0 && 0 =,Z 1 ^ 1 && 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+corpus,Z 0 ^ 0 || 1 ^ 0 =,1 = Y 1 && 0 && 0 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 0 || 0 ^ 1 && 1 =,Y 0 && 1 || 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 && 1 && 0 || 1 =,1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 || 1 || 1 ^ 1 && 0 =,0 = Z 1 ^ 0 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+corpus,Z 1 && 1 || 0 || 1 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+corpus,Y 0 ^ 0 ^ 1 || 1 || 0 =,1 = Z 1 && 1 && 0 ^ 1 && 1 = Z 1 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Z 0 ^ 1 ^ 0 || 0 && 1 =,1 = Y 1 || 0 || 1 || 1 ^ 0 = Z 0 ^ 0 || 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+corpus,Y 0 && 0 || 1 && 0 && 1 =,0 = Y 0 && 0 && 1 && 0 ^ 0 = Y 0 ^ 1 ^ 0 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 1 || 1 || 0 ^ 0 = 1 = Y 0 ^ 1 ^ 0 ^,1,1,True,True,False,False,False
+reverse,0 =,1 = Y 0 || 1 && 0 || 1 && 0 = Y 1 ^ 0 || 1 ^,0,1,True,False,False,False,False
+reverse,1 =,Y 0 ^ 0 ^ 1 || 1 = Z 1 || 1 ^ 0 || 1 && 1 =,1,1,True,True,False,False,False
+reverse,0 =,Z 0 && 1 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 0 ^ 1 || 0 || 0 = Z 1 ^ 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 ^ 1 && 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 || 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 || 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 && 0 || 1 ^ 1 = Z 0 ^ 0 || 0 && 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Y 0 ^ 1 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 ^ 0 && 0 ^ 1 = Z 1 && 0 && 1 ^ 1 &&,1,1,True,True,False,False,False
+reverse,0 =,Z 1 || 1 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 1 || 0 || 0 = Z 1 && 0 && 0 ^ 1 ^ 0 =,1,1,True,True,False,False,False
+reverse,0 =,Y 0 && 0 && 0 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 && 1 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 0 && 1 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 0 && 0 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 1 || 1 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 ^ 1 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 1 || 0 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 ^ 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 || 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 0 || 1 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 1 && 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 1 && 1 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 || 1 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 ^ 0 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 1 && 1 ^ 1 || 0 <EOS>,1,0,True,False,True,True,False
+reverse,0 =,Z 1 && 0 && 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 1 || 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 || 1 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 0 && 1 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 || 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 ^ 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 && 1 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 || 0 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 && 1 ^ 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 ^ 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 0 ^ 0 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 || 0 && 1 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 || 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 && 0 || 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 1 || 1 && 0 && 1 = Z 0 || 1 || 1 || 1 &&,0,0,True,True,False,False,False
+reverse,1 =,Z 0 ^ 0 && 1 ^ 1 && 1 = 1 = Y 1 || 0 ^ 1 ||,1,1,True,True,False,False,False
+reverse,0 =,Y 1 && 1 || 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 ^ 0 || 0 ^ 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 ^ 0 || 0 = Y 1 ^ 1 || 0 ^ 0 && 1 =,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 0 && 1 ^ 1 && 1 = Z 0 || 0 && 0 || 1 ^,1,1,True,True,False,False,False
+reverse,0 =,Z 1 || 1 ^ 0 || 0 && 1 <EOS>,0,1,True,False,True,True,False
+reverse,1 =,Z 0 ^ 0 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 1 && 1 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 1 && 1 && 1 || 1 = Y 0 ^ 0 && 0 || 1 ^,1,1,True,True,False,False,False
+reverse,0 =,Z 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 || 1 || 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 && 0 ^ 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 1 ^ 0 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 && 1 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 0 ^ 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 || 1 || 1 && 0 = Z 1 || 0 ^ 1 ^ 1 ^,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 0 ^ 0 ^ 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 || 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 && 0 || 0 ^ 0 = Y 0 && 1 || 1 || 1 &&,0,0,True,True,False,False,False
+reverse,1 =,Z 1 || 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 || 0 && 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 1 ^ 1 ^ 1 = Y 0 && 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 1 || 1 ^ 0 || 0 = Y 1 || 0 ^ 0 = Z 1,1,1,True,True,False,False,False
+reverse,0 =,Y 0 && 1 && 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 0 ^ 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 1 || 0 || 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 || 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 1 && 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 0 || 1 ^ 1 ^ 1 = Z 1 && 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 || 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 1 || 0 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 0 && 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,|| 1 && 0 ^ 1 && 1 ^ 1 <EOS>,0,,False,False,True,False,False
+reverse,1 =,Y 0 || 1 ^ 1 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 && 0 ^ 0 ^ 0 = Z 1 || 0 && 1 || 1 ^,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 || 0 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 1 && 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 1 && 1 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 0 && 1 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 || 0 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 ^ 0 || 0 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 && 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 1 || 0 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 ^ 0 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 1 ^ 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 || 1 || 1 || 0 = Z 1 && 0 && 0 ^ 1 &&,1,1,True,True,False,False,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 && 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+reverse,1 =,Y 1 && 1 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 || 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 0 && 1 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 || 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 1 && 0 || 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 1 || 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 || 0 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 ^ 0 ^ 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 0 || 1 && 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 ^ 0 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 || 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 0 || 1 ^ 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 0 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 1 && 0 || 1 || 1 = 1 = Y 0 && 1 || 0 &&,1,1,True,True,False,False,False
+reverse,0 =,Z 0 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 1 ^ 0 || 1 ^ 0 = 1 = Z 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 ^ 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 1 && 1 ^ 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 && 1 || 0 && 1 = Z 1 || 1 || 1 ^ 1 &&,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 1 ^ 1 ^ 0 ^ 1 = Y 1 ^ 0 && 0 || 0 ||,1,1,True,True,False,False,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 1 && 1 && 1 && 0 = Z 0 ^ 1 || 1 || 1 &&,0,0,True,True,False,False,False
+reverse,1 =,Y 1 && 0 || 0 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 1 && 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 && 1 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 1 || 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 || 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 1 ^ 0 || 0 || 0 = 1 = Z 0 ^ 0 && 0 ^,1,1,True,True,False,False,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 ^ 0 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 || 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 1 && 1 && 1 && 1 = Y 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 1 && 1 ^ 1 && 1 = Y 0 ^ 1 && 0 || 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Z 0 ^ 1 || 1 && 1 && 1 = Y 1 || 1 && 0 && 1 ||,1,1,True,True,False,False,False
+reverse,0 =,Z 1 ^ 1 ^ 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 1 && 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 && 0 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 || 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 0 && 0 ^ 1 && 1 = 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 ^ 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 ^ 1 || 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 0 && 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 0 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 1 || 1 ^ 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 0 && 1 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 ^ 0 && 1 && 1 = Y 0 && 1 && 0 || 0 ^,1,1,True,True,False,False,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 && 0 ^ 0 ^ 1 = Y 1 && 1 || 1 || 0 ||,1,1,True,True,False,False,False
+reverse,0 =,Y 1 ^ 0 ^ 0 ^ 1 ^ 0 = Z 0 ^ 1 && 1 && 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Y 0 || 1 && 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 1 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,0 <EOS>,1,0,True,False,True,True,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 && 0 ^ 0 && 1 = Y 1 && 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 0 && 1 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 && 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 0 && 0 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 0 && 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 0 ^ 0 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 || 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 0 && 1 && 0 || 0 = Y 1 || 1 && 1 || 0 &&,0,0,True,True,False,False,False
+reverse,1 =,Z 1 && 1 || 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 && 0 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 ^ 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 || 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 1 || 1 || 0 ^ 0 = Z 1 ^ 0 || 0 || 0 ||,1,1,True,True,False,False,False
+reverse,0 =,Z 1 && 0 && 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 ^ 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 && 1 && 0 && 0 = Y 1 ^ 1 ^ 1 && 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Y 1 || 1 || 0 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 && 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 0 || 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 1 ^ 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 || 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 0 && 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 1 || 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 0 ^ 0 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 || 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 1 || 1 && 1 = Z 0 || 0 || 1 || 0 && 1 =,1,1,True,True,False,False,False
+reverse,0 =,Y 1 && 1 ^ 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 && 1 && 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 0 && 1 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 ^ 0 && 1 = Y 0 || 0 ^ 1 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,False
+reverse,1 =,Y 0 && 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 || 1 || 1 && 0 = Z 1 ^ 0 || 1 ^ 0 ^,0,0,True,True,False,False,False
+reverse,1 =,Y 0 && 1 && 0 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 || 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 0 || 0 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 1 || 1 ^ 0 ^ 0 = Z 1 ^ 1 && 1 ^ 1 ||,1,1,True,True,False,False,False
+reverse,0 =,Z 1 ^ 1 || 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 ^ 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 0 && 1 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 || 0 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 && 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 0 ^ 1 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 1 ^ 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 ^ 1 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 0 ^ 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 && 1 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 1 ^ 0 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 ^ 1 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 ^ 1 && 0 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 1 || 1 ^ 1 || 0 = Y 0 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 0 && 1 || 0 || 1 = Z 1 ^ 0 || 0 ^ 1 ^,1,1,True,True,False,False,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 1 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 0 || 1 ^ 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 1 || 1 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 ^ 0 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 0 ^ 0 && 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 && 1 ^ 1 && 0 = Z 1 || 0 ^ 1 ^ 0 &&,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 && 1 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 0 ^ 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 0 && 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 1 && 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 0 && 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 1 || 0 ^ 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 || 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 1 ^ 0 ^ 1 = Z 1 ^ 1 ^ 0 || 0 && 0 =,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 ^ 1 && 0 ^ 0 <EOS>,0,1,True,False,True,True,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 || 1 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 0 = Z 1 && 1 ^ 1 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 || 1 ^ 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 0 || 1 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 ^ 1 ^ 1 || 1 = Z 1 ^ 1 && 0 || 1 &&,1,1,True,True,False,False,False
+reverse,0 =,Y 1 ^ 1 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 && 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 1 && 0 && 1 || 1 = Z 1 ^ 1 ^ 0 ^ 1 ^,1,1,True,True,False,False,False
+reverse,0 =,Y 1 ^ 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 0 || 1 ^ 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 0 || 0 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 1 ^ 0 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 0 ^ 0 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 0 ^ 1 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 && 1 ^ 0 && 0 = Y 0 ^ 1 ^ 0 && 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Z 0 || 1 || 1 || 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 0 || 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 ^ 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 0 && 0 ^ 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 && 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 1 ^ 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 ^ 0 ^ 0 && 1 = Y 1 && 1 || 0 || 0 ^,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 || 1 && 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 0 || 0 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 || 1 || 0 ^ 1 = Y 1 || 1 && 1 || 0 ^,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 && 0 && 1 && 0 = Z 0 && 0 && 1 ^ 1 &&,0,0,True,True,False,False,False
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 && 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 && 1 ^ 1 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 || 0 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 ^ 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 0 || 0 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 0 ^ 1 ^ 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 1 ^ 0 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 ^ 0 ^ 0 && 1 = Z 1 ^ 0 ^ 0 && 0 ||,0,0,True,True,False,False,False
+reverse,1 =,Z 0 && 0 || 0 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 || 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 && 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 || 0 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 && 0 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 && 1 ^ 0 || 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 ^ 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 1 ^ 0 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 0 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 1 || 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 1 && 1 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 1 ^ 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 0 || 1 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 1 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 1 ^ 1 ^ 0 ^ 0 = Z 0 || 1 && 0 || 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Z 1 ^ 1 || 1 || 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 || 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 0 || 0 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 || 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 1 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 && 0 ^ 1 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 || 0 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 ^ 0 || 1 && 0 = Z 1 || 1 || 0 || 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Z 0 ^ 0 && 0 || 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 ^ 0 ^ 0 && 0 = Y 1 && 1 || 0 && 1 ^,0,0,True,True,False,False,False
+reverse,1 =,Y 0 || 0 && 1 ^ 1 = Y 0 || 0 && 1 || 1 || 1 =,1,1,True,True,False,False,False
+reverse,0 =,Y 1 && 0 || 0 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 && 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 && 1 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 && 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 ^ 0 && 0 || 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 0 ^ 0 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 ^ 1 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 1 || 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 1 && 0 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 ^ 1 && 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 || 0 ^ 0 && 0 ^ 1 = Y 1 && 1 ^ 0 || 0 &&,1,1,True,True,False,False,False
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 1 || 0 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 || 1 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 && 1 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 0 ^ 1 ^ 0 && 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 ^ 0 && 1 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 1 || 1 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 && 0 && 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 1 ^ 1 ^ 0 ^ 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 1 || 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 && 0 ^ 0 && 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 ^ 1 ^ 1 || 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 1 || 0 || 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 0 || 0 || 1 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 && 1 && 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 ^ 1 ^ 0 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Z 0 || 1 && 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Z 1 ^ 1 && 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,Y 0 || 1 || 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 && 1 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,Y 0 || 0 && 0 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+reverse,0 =,0 <EOS>,0,0,True,True,True,True,True
+reverse,1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 = Y 1 ^ 1 ^ 0 || 0 || 0 = Z 0 ^ 0 && 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,Z 0 || 1 ^ 1 ^ 0 ^ 0 = 0 = Y 0 && 0 || 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 = Z 0 && 0 && 1 || 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,Z 0 || 0 && 1 || 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,Z 1 || 0 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,Z 1 ^ 0 && 0 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,Z 0 ^ 0 ^ 1 ^ 1 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 = Y 0 || 0 ^ 1 ^ 1 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,Y 1 && 1 ^ 0 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 =,Y 0 ^ 1 || 0 || 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 ^ 1 ^ 1 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,Z 1 || 1 ^ 1 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 ^ 0 || 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,0 = Y 1 && 1 && 0 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 ^ 0 =,Y 1 && 0 && 1 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 1 ^ 0 ^ 0 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 0 && 1 ^ 1 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Y 0 && 0 || 0 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 1 ^ 1 && 0 || 1 && 0 = Y 0 ^ 1 ^ 1 && 1 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Y 1 && 0 || 0 ^ 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 1 || 0 ^ 1 ^ 0 && 0 = 0 = Z 1 && 1 || 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Y 0 || 1 && 1 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 1 || 1 || 0 ^ 0 && 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 0 && 1 || 0 ^ 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Y 1 && 1 || 1 ^ 1 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 0 || 1 ^ 1 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Z 0 ^ 0 && 1 && 1 || 0 = 0 = Z 0 && 0 && 0 ||,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Y 0 || 0 || 1 ^ 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Y 1 && 1 && 0 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 =,Y 1 ^ 1 && 1 ^ 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 || 0 || 0 ^ 1 = 1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 = Y 1 || 1 || 0 ^ 1 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 || 1 && 0 ^ 1 ^ 1 = 0 = Y 0 || 0 && 0 &&,1,0,True,False,False,False,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 && 0 || 0 ^ 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,Z 0 || 1 && 1 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 || 1 ^ 1 || 0 && 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 = Y 1 ^ 1 || 0 ^ 0 && 1 = Z 1 ^ 1 ^ 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,Z 0 || 1 && 0 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,Y 1 || 0 && 0 || 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Y 1 || 1 ^ 1 ^ 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,0 = Y 0 && 0 ^ 0 && 0 = Y 0 && 0 || 0 && 1 ^,1,0,True,False,False,False,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Z 1 || 1 || 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,0 = Y 1 && 0 ^ 1 && 0 = Y 0 ^ 1 && 0 ^ 1 ^,1,0,True,False,False,False,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Z 1 || 1 ^ 0 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Y 0 && 1 && 0 ^ 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Y 1 ^ 1 && 0 || 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Z 1 || 0 && 1 && 0 ^ 0 = 0 = Y 1 && 0 && 0 ||,1,0,True,False,False,False,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,0 = Z 1 || 1 ^ 0 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Y 1 && 0 ^ 0 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 ^ 0 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Y 0 && 0 && 1 && 0 ^ 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 && 1 || 1 && 0 ^ 0 =,Y 1 || 0 ^ 1 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 = Y 0 ^ 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,Z 1 && 0 && 0 || 0 && 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,Z 0 ^ 0 || 0 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,Z 1 && 0 ^ 1 && 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,Y 0 && 0 || 0 ^ 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,Y 1 ^ 0 ^ 1 && 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,Z 0 && 1 ^ 1 ^ 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 0 || 1 && 0 ^ 0 =,Z 1 && 0 || 1 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 = Y 1 && 0 && 0 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 = Y 1 && 0 ^ 0 && 0 && 0 = Z 1 && 1 || 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 = Y 0 ^ 0 ^ 1 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,Z 0 ^ 1 || 1 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,Z 1 && 0 && 1 && 1 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,Z 0 ^ 1 || 0 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,Z 1 && 0 || 1 || 0 ^ 1 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 = Z 1 && 1 && 0 ^ 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,Y 1 && 0 && 0 && 1 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,Y 1 && 1 || 0 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,Z 0 ^ 0 && 0 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,Y 0 ^ 0 && 0 ^ 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,Y 1 && 1 && 0 || 0 && 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,Y 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 = Y 0 && 1 || 0 && 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 = Y 0 || 0 ^ 1 || 0 && 0 = Y 1 && 0 && 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 = Y 0 || 0 ^ 0 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,Z 0 && 1 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,Z 0 || 0 ^ 0 || 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,Z 1 ^ 1 && 0 ^ 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,Z 0 ^ 1 ^ 1 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,Z 1 ^ 0 || 0 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,Z 0 && 1 && 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,Y 1 || 1 ^ 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,Y 1 ^ 0 ^ 1 && 1 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,Y 0 && 1 && 0 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 = Z 1 && 1 && 1 && 1 && 0 = Z 1 || 1 || 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,1 = Z 1 ^ 1 ^ 1 || 0 || 1 = Y 0 ^ 0 || 0 &&,1,1,True,True,False,False,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 = Y 1 || 1 ^ 1 ^ 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 0 && 0 ^ 0 || 0 <EOS>,1,,False,False,True,False,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,Z 1 ^ 0 && 0 ^ 0 && 1 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,Y 1 || 0 || 0 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,Z 0 ^ 0 && 1 ^ 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,Z 0 && 1 || 1 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 || 1 ^ 1 ^ 0 || 0 =,Z 0 && 1 || 0 && 1 ^ 0 = Z 1 || 0 && 0 && 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Z 1 ^ 0 ^ 0 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Y 0 && 1 && 0 ^ 0 ^ 0 = 0 = Y 1 ^ 1 && 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,0 = Z 1 || 1 ^ 1 || 0 && 0 = Y 0 ^ 0 ^ 0 &&,1,0,True,False,False,False,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Z 0 ^ 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Z 1 || 0 && 0 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Y 1 ^ 0 && 0 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Y 1 ^ 1 && 0 ^ 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Y 0 || 0 && 1 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Z 0 && 0 ^ 0 ^ 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Z 1 || 1 || 0 && 1 ^ 1 = Y 0 ^ 1 || 1 ^ 1 ||,1,0,True,False,False,False,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,Y 1 ^ 1 && 0 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 = Y 0 && 1 ^ 0 || 1 ^ 1 = Y 0 ^ 0 ^ 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,Y 0 ^ 0 && 1 ^ 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,Y 1 || 0 && 0 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,Z 0 && 1 && 0 && 1 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,Y 0 ^ 0 || 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,Z 0 || 1 && 1 || 0 ^ 1 = 0 = Y 1 ^ 0 || 0 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 = Z 1 || 1 ^ 1 ^ 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,Z 1 ^ 0 && 1 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 = Z 0 ^ 0 || 0 && 0 && 1 = Y 1 && 0 ^ 1 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,Y 0 || 1 ^ 0 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,Y 1 && 0 || 1 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 ^ 1 ^ 1 || 1 && 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 ^ 1 ^ 0 ^ 0 = 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 1 || 1 && 0 && 1 || 1 = 1 = Y 1 || 1 && 1 ||,0,1,True,False,False,False,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Z 0 ^ 1 ^ 1 || 0 || 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 ^ 0 ^ 0 && 1 || 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 1 ^ 0 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Z 1 ^ 0 ^ 1 && 1 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 || 1 && 1 ^ 0 || 0 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 ^ 1 && 1 ^ 0 ^ 0 = Y 1 && 0 || 1 && 1 ||,0,1,True,False,False,False,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 || 0 && 0 && 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 1 || 0 && 0 || 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,Z 1 && 0 && 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,Z 1 ^ 0 && 1 ^ 0 && 0 = 0 = Z 0 && 0 || 0 ||,0,0,True,True,False,False,False
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 = Y 1 && 0 || 0 ^ 0 && 1 = Y 1 && 0 ^ 0 ^,0,0,True,True,False,False,False
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,Y 0 && 1 && 1 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,Y 0 ^ 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,Y 0 && 1 || 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,Y 0 || 1 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,Y 1 ^ 0 ^ 0 && 0 && 1 = 0 = Z 0 || 0 && 0 &&,0,0,True,True,False,False,False
+changed_Y,Y 1 || 0 && 0 ^ 0 ^ 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 = Y 1 && 1 || 1 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,Z 1 ^ 1 || 0 || 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,Y 0 || 1 && 0 && 1 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,Z 0 ^ 0 && 0 || 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,Z 1 ^ 0 ^ 1 && 1 ^ 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,Z 0 || 1 || 1 ^ 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,Y 1 && 0 || 1 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,Z 1 && 0 ^ 0 && 1 = 0 = Z 0 ^ 0 ^ 1 && 0 ||,1,0,True,False,False,False,False
+changed_Y,Y 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 = Y 0 ^ 1 && 1 ^ 1 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,Y 0 && 0 && 1 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 = Z 1 ^ 1 && 1 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,Z 1 && 1 && 0 && 1 || 0 = 0 = Y 1 && 1 || 1 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,Z 1 && 0 && 1 ^ 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 = Z 0 || 1 && 0 && 1 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,Y 1 ^ 0 = Z 0 || 1 ^ 0 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,Z 0 ^ 1 || 1 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,0 = Y 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 && 0 ^ 0 =,Z 1 ^ 1 && 1 && 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,Z 0 || 0 && 1 ^ 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,Z 1 ^ 0 && 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,Y 1 && 1 || 1 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,Y 1 || 0 ^ 0 && 1 ^ 1 = Z 0 ^ 0 ^ 1 && 0 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 = Z 1 ^ 1 && 1 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,Z 0 || 1 && 1 ^ 0 && 0 = 0 = Z 1 || 0 ^ 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,Y 0 && 1 || 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 = Z 0 || 0 && 0 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,Y 0 ^ 0 ^ 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,Y 1 ^ 1 ^ 1 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,Z 1 || 0 || 0 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,Z 1 && 1 || 1 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,Y 1 ^ 1 ^ 1 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 = Y 0 ^ 1 ^ 0 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,Y 1 ^ 1 || 0 ^ 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,Z 0 && 1 || 1 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,Z 0 ^ 0 && 0 ^ 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,Z 1 && 1 || 1 ^ 0 || 1 = Y 1 || 1 ^ 0 ^ 0 &&,0,1,True,False,False,False,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,Z 1 && 1 && 0 && 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,Y 1 && 1 ^ 0 ^ 1 ^ 1 = 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,Y 1 && 1 || 1 && 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 = Y 0 || 0 && 0 || 1 || 0 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,Y 0 && 1 && 0 ^ 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 0 || 0 && 0 || 0 && 0 = 0 = Z 1 && 0 && 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 1 && 0 && 1 || 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 1 ^ 1 && 0 ^ 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,0 = Z 0 ^ 0 && 1 ^ 0 && 1 = Z 1 && 1 && 0 ||,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 1 && 0 || 1 && 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 0 && 0 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,0 = Y 1 || 1 ^ 0 || 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 1 ^ 1 ^ 1 && 1 || 0 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 1 && 0 ^ 0 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 0 && 0 || 0 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 1 && 0 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,Y 0 || 0 ^ 1 ^ 1 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 = Y 0 ^ 0 && 0 ^ 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,Z 1 || 1 || 1 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,Y 0 && 1 && 0 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 = Y 0 && 1 || 1 || 0 ^ 1 = Z 0 && 1 ^ 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,Z 0 ^ 0 && 0 || 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,Y 1 || 0 || 1 || 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 = Y 0 && 0 && 1 && 0 ^ 0 = Y 1 ^ 1 && 1 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,Y 1 || 1 && 1 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,Z 1 || 1 ^ 0 && 0 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 = Z 1 ^ 1 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,Z 1 ^ 1 ^ 1 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 || 0 ^ 0 =,Z 1 ^ 1 || 1 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,Y 0 || 1 ^ 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,Y 1 ^ 1 && 1 || 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,Z 0 && 1 && 0 && 1 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,Y 0 && 0 || 0 && 1 ^ 0 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,Z 1 || 1 && 1 ^ 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 0 && 0 && 0 && 0 && 1 = 0 = Y 0 || 1 && 0 ^,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Z 1 ^ 1 && 0 && 0 ^ 0 = Y 0 ^ 1 ^ 1 ^ 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 1 || 0 && 1 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Z 0 || 0 ^ 1 || 0 && 0 = Z 0 || 1 || 1 ^ 1 ||,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 0 && 1 && 0 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 = Y 1 && 0 ^ 0 ^ 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 = Z 0 || 1 ^ 0 ^ 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Z 0 ^ 1 && 1 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 1 ^ 1 ^ 0 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 = Z 1 ^ 1 ^ 1 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Z 0 && 1 && 1 || 0 || 0 = 0 = Z 1 || 0 && 0 ||,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Y 1 && 0 ^ 1 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Z 0 && 0 && 1 ^ 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 || 1 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Y 0 ^ 1 ^ 1 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Z 0 ^ 0 && 1 && 1 ^ 0 = 0 = Z 0 ^ 1 && 0 ||,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Y 0 && 0 && 1 || 0 ^ 0 = Z 0 && 1 ^ 1 || 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Y 0 || 0 ^ 0 ^ 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 && 0 ^ 0 =,Y 1 || 0 && 0 && 1 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 0 || 0 || 0 ^ 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 = Z 1 ^ 0 && 1 && 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 = Z 1 ^ 1 && 1 ^ 0 && 0 = Z 0 ^ 1 || 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 0 ^ 0 && 1 ^ 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 0 ^ 0 && 1 || 1 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 0 && 1 ^ 0 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 1 ^ 1 && 0 ^ 1 ^ 1 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 1 && 1 ^ 0 ^ 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 1 || 0 && 1 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 0 ^ 1 && 1 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 ^ 1 ^ 1 && 0 && 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 || 1 || 1 ^ 0 ^ 1 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Z 0 && 1 || 1 ^ 1 && 1 = 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Z 1 || 1 && 0 && 0 || 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Z 0 || 0 || 0 && 0 ^ 0 = Z 1 || 0 && 1 || 1 &&,1,0,True,False,False,False,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 && 0 && 0 && 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 1 && 0 ^ 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,1,0,True,False,True,True,False
+changed_Y,Y 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 && 1 ^ 0 || 1 && 0 <EOS>,1,0,True,False,True,True,False
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 = Y 1 ^ 1 ^ 0 || 0 || 0 = Z 0 ^ 0 && 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,Z 0 || 1 ^ 1 ^ 0 ^ 0 = 0 = Y 0 && 0 || 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 = Z 0 && 0 && 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,Z 0 || 0 && 1 || 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,Z 1 || 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,Z 1 ^ 0 && 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,Z 0 ^ 0 ^ 1 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 = Y 0 || 0 ^ 1 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,Y 1 && 1 ^ 0 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 =,Y 0 ^ 1 || 0 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 ^ 1 ^ 1 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,Z 1 || 1 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 ^ 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,0 = Y 1 && 1 && 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 ^ 0 =,Y 1 && 0 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Z 0 && 1 ^ 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Y 0 && 0 || 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Z 1 ^ 1 && 0 || 0 && 1 = Y 0 ^ 1 ^ 1 && 1 ^,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Y 1 && 0 || 0 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Y 0 || 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Z 0 && 0 ^ 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Z 0 ^ 0 && 1 && 1 || 0 = 0 = Z 0 && 0 && 0 ||,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Y 0 || 0 || 0 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Y 1 && 1 && 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 =,Y 1 ^ 1 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 || 0 || 0 ^ 1 = 1 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 = Y 1 || 1 || 0 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 || 1 && 0 ^ 1 ^ 1 = 0 = Y 0 || 0 && 0 &&,0,0,True,True,False,False,False
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 && 0 || 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,Z 0 || 1 && 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,Y 0 || 1 ^ 1 || 0 && 0 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 = Y 1 ^ 1 || 0 ^ 0 && 1 = Z 1 ^ 1 ^ 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,Z 0 || 1 && 0 ^ 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,Y 1 || 0 && 0 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Y 1 || 1 ^ 1 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,0 = Y 0 && 0 ^ 0 && 0 = Y 0 && 0 || 0 && 1 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Z 1 || 1 || 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,0 = Y 1 && 0 ^ 1 && 0 = Y 0 ^ 1 && 0 ^ 1 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Z 1 || 1 ^ 0 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Y 0 && 1 && 0 ^ 0 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Y 1 ^ 1 && 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Z 1 || 0 && 1 && 0 ^ 0 = 0 = Y 1 && 0 && 0 ||,0,0,True,True,False,False,False
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,0 = Z 1 || 1 ^ 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Y 1 && 0 ^ 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 ^ 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Y 0 && 0 && 1 && 0 ^ 0 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 && 1 || 1 && 0 ^ 0 =,Y 1 || 0 ^ 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 = Y 0 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,Z 1 && 0 && 0 || 0 && 0 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,Z 0 ^ 0 || 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,Z 1 && 0 ^ 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,Y 0 && 0 || 0 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,Y 1 ^ 0 ^ 1 && 1 ^ 0 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,Z 0 && 1 ^ 1 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 0 || 1 && 0 ^ 0 =,Z 1 && 0 || 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 = Y 1 && 0 && 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 = Y 1 && 0 ^ 0 && 0 && 0 = Z 1 && 1 || 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 = Y 0 ^ 0 ^ 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,Z 0 ^ 1 || 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,Z 1 && 0 && 1 && 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,Z 0 ^ 1 || 0 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,Z 1 && 0 || 1 || 0 ^ 1 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,Z 1 || 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 = Z 1 && 1 && 0 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,Y 1 && 0 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,Y 1 && 1 || 0 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,Y 0 ^ 0 && 0 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,Y 1 && 1 && 0 || 0 && 0 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,Y 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 = Y 0 && 1 || 0 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 = Y 0 || 0 ^ 1 || 0 && 0 = Y 1 && 0 && 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,Z 0 && 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,Z 0 || 0 ^ 0 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,Z 1 ^ 1 && 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,Z 0 ^ 1 ^ 1 ^ 0 ^ 1 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,Z 1 ^ 0 || 0 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,Z 0 && 1 && 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,Y 1 || 1 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,Y 1 ^ 0 ^ 1 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,Y 0 && 1 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 = Z 1 && 1 && 1 && 1 && 0 = Z 1 || 1 || 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,1 = Z 1 ^ 1 ^ 1 || 0 || 1 = Y 0 ^ 0 || 0 &&,0,1,True,False,False,False,False
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 = Y 1 || 1 ^ 1 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,False
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 0 && 0 ^ 0 || 0 <EOS>,0,,False,False,True,False,False
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,Z 1 ^ 0 && 0 ^ 0 && 1 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,Y 1 || 0 || 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,Z 0 ^ 0 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,Z 0 && 1 || 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 || 1 ^ 1 ^ 0 || 0 =,Z 0 && 1 || 0 && 1 ^ 0 = Z 1 || 0 && 0 && 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,Y 0 && 1 && 0 ^ 0 ^ 0 = 0 = Y 1 ^ 1 && 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 = Z 1 || 1 ^ 1 || 0 && 0 = Y 0 ^ 0 ^ 0 &&,0,0,True,True,False,False,False
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,Z 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 = Z 0 && 0 || 0 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,Y 1 ^ 0 && 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,Y 1 ^ 1 && 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 = Z 0 && 1 || 1 ^ 0 && 0 = Y 1 && 1 || 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,Z 0 && 0 ^ 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,Z 1 || 1 && 0 && 1 || 0 = Y 0 ^ 1 || 1 ^ 1 ||,0,0,True,True,False,False,False
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,Y 1 ^ 1 && 0 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 0 ^ 1 && 0 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 = Y 0 && 1 ^ 0 || 1 ^ 1 = Y 0 ^ 0 ^ 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,Y 0 ^ 0 && 1 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,Y 1 || 0 && 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,Z 0 && 1 && 0 && 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,Y 0 ^ 0 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,Z 0 || 1 && 1 || 0 ^ 1 = 0 = Y 1 ^ 0 || 0 &&,0,0,True,True,False,False,False
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 = Z 1 || 1 ^ 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,Z 1 ^ 0 && 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,1 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 = Z 0 ^ 0 || 0 && 0 && 1 = Y 1 && 0 ^ 1 ^,0,0,True,True,False,False,False
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,Y 0 || 1 ^ 0 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,Y 1 && 0 || 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 ^ 1 ^ 1 || 1 && 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 ^ 1 ^ 0 ^ 0 = 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 1 || 1 && 0 && 1 || 1 = 1 = Y 1 || 1 && 1 ||,1,1,True,True,False,False,False
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Z 0 ^ 1 ^ 1 || 0 || 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 ^ 0 ^ 0 && 1 || 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 1 ^ 0 ^ 0 && 0 ^ 0 <EOS>,1,0,True,False,True,True,False
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Z 1 ^ 0 ^ 1 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 || 1 && 1 ^ 0 || 0 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 0 || 0 && 0 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 && 1 ^ 1 ^ 0 ^ 1 =,Y 1 || 0 && 0 || 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,Z 1 && 0 && 1 && 1 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,Y 1 ^ 1 || 1 ^ 0 ^ 0 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 = Y 1 && 0 || 0 ^ 1 ^ 0 = Y 1 && 1 ^ 0 ^,1,1,True,True,False,False,False
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,Y 0 ^ 1 ^ 0 && 0 || 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,Y 0 && 1 || 0 ^ 1 || 0 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 && 0 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 = Y 1 && 1 || 1 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,Z 1 ^ 1 || 0 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,Y 0 || 1 && 0 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,Z 0 ^ 0 && 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,Z 1 ^ 0 ^ 1 && 1 ^ 0 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,Z 0 || 1 || 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,Y 1 && 0 || 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,Z 1 && 0 ^ 0 && 1 = 0 = Z 0 ^ 0 ^ 1 && 0 ||,0,0,True,True,False,False,False
+changed_Z,Z 1 || 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 = Y 0 ^ 1 && 1 ^ 1 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,Y 0 && 0 && 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 = Z 1 ^ 1 && 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,Z 1 && 1 && 0 && 1 || 0 = 0 = Y 1 && 1 || 1 ^,0,0,True,True,False,False,False
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,Z 1 && 0 && 1 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 = Z 0 || 1 && 0 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,Y 1 ^ 0 = Z 0 || 1 ^ 0 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,Z 0 ^ 1 || 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,0 = Y 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 && 0 ^ 0 =,Z 1 ^ 1 && 1 && 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,Z 0 || 0 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,Z 1 ^ 0 && 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,Y 1 && 1 || 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,Y 1 || 0 ^ 0 && 1 ^ 1 = Z 0 ^ 0 ^ 1 && 0 &&,0,0,True,True,False,False,False
+changed_Z,Z 1 || 1 && 0 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 = Z 1 ^ 1 && 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,Z 0 || 1 && 1 ^ 0 && 0 = 0 = Z 1 || 0 ^ 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,Y 0 && 1 || 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 = Z 0 || 0 && 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,Y 0 ^ 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,Y 1 ^ 1 ^ 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,Z 1 || 0 || 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,Z 1 && 1 || 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,Y 1 ^ 1 ^ 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 = Y 0 ^ 1 ^ 0 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,Y 1 ^ 1 || 0 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,Z 0 && 1 || 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,Z 0 ^ 0 && 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 && 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,Z 1 && 1 && 0 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,Y 1 && 1 ^ 0 ^ 1 ^ 1 = 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,Y 1 && 1 || 1 && 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 = Y 0 || 0 && 0 || 1 || 0 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,Y 0 && 1 && 0 ^ 0 ^ 1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 || 1 ^ 1 ^ 0 ^ 1 =,1 <EOS>,1,1,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 0 || 0 && 0 || 0 && 0 = 0 = Z 1 && 0 && 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 1 && 0 && 1 || 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 1 ^ 1 && 0 ^ 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 = Z 0 ^ 0 && 1 ^ 0 && 1 = Z 1 && 1 && 0 ||,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 1 && 0 || 1 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 = Y 1 || 1 ^ 0 || 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Z 1 ^ 1 ^ 1 && 1 || 0 <EOS>,0,1,True,False,True,True,False
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 1 && 0 ^ 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 0 && 0 || 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 && 0 ^ 0 ^ 0 =,Y 1 && 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,Y 0 || 0 ^ 1 ^ 1 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 = Y 0 ^ 0 && 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,Z 1 || 1 || 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,Y 0 && 1 && 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 = Y 0 && 1 || 1 || 0 ^ 1 = Z 0 && 1 ^ 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,Z 0 ^ 0 && 0 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,Y 1 || 0 || 1 || 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 = Y 0 && 0 && 1 && 0 ^ 0 = Y 1 ^ 1 && 1 ^,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,Y 1 || 1 && 1 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,Z 1 || 1 ^ 0 && 0 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 = Z 1 ^ 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,Z 1 ^ 1 ^ 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 || 0 ^ 0 =,Z 1 ^ 1 || 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,Y 0 || 1 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,Y 1 ^ 1 && 1 || 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,Z 0 && 1 && 0 && 1 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,Y 0 && 0 || 0 && 1 ^ 0 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,Z 1 || 1 && 1 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 && 1 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 0 && 0 && 0 && 0 && 1 = 0 = Y 0 || 1 && 0 ^,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Z 1 ^ 1 && 0 && 0 ^ 0 = Y 0 ^ 1 ^ 1 ^ 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 1 || 0 && 1 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Z 0 || 0 ^ 1 || 0 && 0 = Z 0 || 1 || 1 ^ 1 ||,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 0 && 1 && 0 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 = Y 1 && 0 ^ 0 ^ 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 = Z 0 || 1 ^ 0 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Z 0 ^ 1 && 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,Y 1 ^ 1 ^ 0 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 0 ^ 1 ^ 0 ^ 0 =,0 = Z 1 ^ 1 ^ 1 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,Y 1 && 0 ^ 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,Z 0 && 0 && 1 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,Z 1 ^ 1 || 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,Y 0 ^ 1 ^ 1 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,Z 0 ^ 0 && 1 && 1 ^ 0 = 0 = Z 0 ^ 1 && 0 ||,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,Y 0 || 0 ^ 0 ^ 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 && 0 ^ 0 =,Y 1 || 0 && 0 && 1 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 0 || 0 || 0 ^ 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 = Z 1 ^ 0 && 1 && 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 = Z 1 ^ 1 && 1 ^ 0 && 0 = Z 0 ^ 1 || 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 0 ^ 0 && 1 ^ 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 0 ^ 0 && 1 || 1 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 0 && 1 ^ 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 1 ^ 1 && 0 ^ 1 ^ 1 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 1 && 1 ^ 0 ^ 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Y 1 || 0 && 1 || 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 || 1 ^ 1 ^ 0 =,Z 0 ^ 1 && 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 ^ 1 ^ 1 && 0 && 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 || 1 || 1 ^ 0 ^ 1 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Z 0 && 1 || 1 ^ 1 && 1 = 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Z 1 || 1 && 0 && 0 || 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Z 0 || 0 || 0 && 0 ^ 0 = Z 1 || 0 && 1 || 1 &&,0,0,True,True,False,False,False
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 && 0 && 0 && 1 && 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 1 && 0 ^ 0 && 0 ^ 0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,0 <EOS>,0,0,True,True,True,True,True
+changed_Z,Z 1 ^ 1 ^ 1 && 0 ^ 0 =,Y 0 && 1 ^ 0 || 1 && 0 <EOS>,0,0,True,True,True,True,True

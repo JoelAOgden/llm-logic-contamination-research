@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "batch_size": 96,
+  "train_sha256": "1da80e95f0ffe3ba4b1514750aadcdc87889786143f784ee4505829564d18509",
+  "rows": 64,
+  "from_scratch": false,
+  "smoke_test": true,
+  "epochs": 1,
+  "device": "mps",
+  "torch_version": "2.10.0",
+  "learning_rate": 0.003,
+  "previous_steps": 10619,
+  "previous_draws": 1017390,
+  "previous_tokens": 24864403,
+  "targets_per_epoch": 1534
+}

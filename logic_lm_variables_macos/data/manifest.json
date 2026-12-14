@@ -1,0 +1,16 @@
+{
+  "train_sha256": "ee93cfc1962dbde0e87d2c2bf2fee6d165f8e24aafb81e96b9c6a380d77af396",
+  "rows": 1000000,
+  "vocabulary": [
+    "x",
+    "y",
+    "z",
+    "&&",
+    "||",
+    "^",
+    "=",
+    "Y",
+    "Z",
+    "<EOS>"
+  ]
+}

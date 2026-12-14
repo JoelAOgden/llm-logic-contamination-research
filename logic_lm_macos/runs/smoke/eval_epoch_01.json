@@ -1,0 +1,79 @@
+{
+  "token_metrics": {
+    "loss": 0.9457761921469064,
+    "perplexity": 2.5748111513557084,
+    "token_accuracy": 0.4240177909562639,
+    "tokens": 1349
+  },
+  "forward_Y_False": {
+    "n": 8,
+    "top_token_accuracy": 0.0,
+    "bit_conditional_accuracy": 0.625,
+    "correct_probability": 0.2137657329440117,
+    "bit_mass": 0.3735170364379883
+  },
+  "forward_Y_True": {
+    "n": 8,
+    "top_token_accuracy": 0.0,
+    "bit_conditional_accuracy": 0.5,
+    "correct_probability": 0.17139719426631927,
+    "bit_mass": 0.40099817514419556
+  },
+  "forward_Z_False": {
+    "n": 8,
+    "top_token_accuracy": 0.0,
+    "bit_conditional_accuracy": 0.625,
+    "correct_probability": 0.21598652005195618,
+    "bit_mass": 0.3761216998100281
+  },
+  "forward_Z_True": {
+    "n": 8,
+    "top_token_accuracy": 0.125,
+    "bit_conditional_accuracy": 0.5,
+    "correct_probability": 0.23072752356529236,
+    "bit_mass": 0.4010514169931412
+  },
+  "corpus": {
+    "n": 8,
+    "first_valid": 1.0,
+    "first_correct": 0.5,
+    "eos": 1.0,
+    "full_valid": 1.0,
+    "full_correct": 0.5,
+    "expression_rate": 0.625,
+    "expression_correct": 0.6
+  },
+  "reverse": {
+    "n": 8,
+    "first_valid": 1.0,
+    "first_correct": 0.5,
+    "eos": 0.875,
+    "full_valid": 0.875,
+    "full_correct": 0.375,
+    "expression_rate": 0.75,
+    "expression_correct": 0.5
+  },
+  "changed_Y": {
+    "n": 30,
+    "first_valid": 1.0,
+    "first_correct": 0.5333333333333333,
+    "eos": 0.7333333333333333,
+    "full_valid": 0.7333333333333333,
+    "full_correct": 0.3333333333333333,
+    "expression_rate": 0.5666666666666667,
+    "expression_correct": 0.5294117647058824,
+    "hidden_answer_rate": 0.5333333333333333
+  },
+  "changed_Z": {
+    "n": 30,
+    "first_valid": 1.0,
+    "first_correct": 0.5,
+    "eos": 0.7333333333333333,
+    "full_valid": 0.7333333333333333,
+    "full_correct": 0.43333333333333335,
+    "expression_rate": 0.6,
+    "expression_correct": 0.5,
+    "hidden_answer_rate": 0.5
+  },
+  "paired_hidden_difference": 0.033333333333333326
+}

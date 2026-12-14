@@ -1,0 +1,2 @@
+epoch,rows_this_epoch,total_new_rows,total_new_tokens,total_new_updates,train_loss,test_loss,test_perplexity,token_accuracy,grammar,logical_equivalence,full_conversation,ordinary_binary,ordinary_unrestricted,reverse_expression_correct,hidden_Y_correct_probability,hidden_Z_correct_probability,hidden_Y_generated_answer_rate,hidden_Z_generated_answer_rate,paired_hidden_difference
+1,64,64,1534,18,0.9042137998023897,0.9457761921469064,2.5748111513557084,0.4240177909562639,1.0,0.5,0.5,0.625,0.0,0.5,0.17139719426631927,0.23072752356529236,0.5333333333333333,0.5,0.033333333333333326

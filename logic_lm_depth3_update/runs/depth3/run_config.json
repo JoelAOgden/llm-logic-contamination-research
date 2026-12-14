@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "batch_size": 96,
+  "train_sha256": "ee93cfc1962dbde0e87d2c2bf2fee6d165f8e24aafb81e96b9c6a380d77af396",
+  "rows": 1000000,
+  "from_scratch": true,
+  "vocabulary": [
+    "x",
+    "y",
+    "z",
+    "&&",
+    "||",
+    "^",
+    "=",
+    "Y",
+    "Z",
+    "<EOS>"
+  ],
+  "smoke_test": false,
+  "ff_hidden_layers": 3,
+  "epochs": 20,
+  "device": "mps",
+  "torch_version": "2.10.0",
+  "learning_rate": 0.003,
+  "previous_steps": 0,
+  "previous_draws": 0,
+  "previous_tokens": 0,
+  "targets_per_epoch": 24436374
+}

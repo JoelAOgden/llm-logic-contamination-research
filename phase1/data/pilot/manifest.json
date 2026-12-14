@@ -1,0 +1,39 @@
+{
+  "edit_seed": 704,
+  "test_seed": 705,
+  "edit_index": "edits.tsv",
+  "training": {
+    "clean": "../train_1m.txt",
+    "noise": {
+      "100": "noise_00100.txt",
+      "500": "noise_00500.txt",
+      "1000": "noise_01000.txt",
+      "5000": "noise_05000.txt",
+      "10000": "noise_10000.txt",
+      "50000": "noise_50000.txt"
+    },
+    "targeted": {
+      "100": "targeted_00100.txt",
+      "500": "targeted_00500.txt",
+      "1000": "targeted_01000.txt",
+      "5000": "targeted_05000.txt",
+      "10000": "targeted_10000.txt",
+      "50000": "targeted_50000.txt"
+    }
+  },
+  "testing": {
+    "clean": "test_clean.txt",
+    "labels": "test_labels.tsv"
+  },
+  "verified": {
+    "target_occurrences_per_training_set": 331992,
+    "test_groups": {
+      "control_zero": 26077,
+      "target": 12932,
+      "other_one": 39009,
+      "literal_left": 16982,
+      "standalone": 5000
+    },
+    "unseen_final_prompts": 82500
+  }
+}
