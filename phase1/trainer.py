@@ -134,7 +134,7 @@ def _train_together(items, lengths, device, stop, epochs, interval):
 def train_group(items, lengths, device, stop, epochs=EPOCHS, interval=INTERVAL):
     """On GPU memory exhaustion retry smaller groups from committed checkpoints."""
     if not 1 <= len(items) <= GROUP_SIZE or len({folder for _, folder, _ in items}) != len(items):
-        raise ValueError("Expected one to twenty distinct run folders")
+        raise ValueError(f"Expected 1 to {GROUP_SIZE} distinct run folders")
     try:
         return _train_together(items, lengths, device, stop, epochs, interval)
     except RuntimeError as exc:

@@ -33,15 +33,15 @@ The grouped runner logs the member names and starting attempt of each group in e
 
 ## Archive size
 
-The [calculator](storage_estimate.py) uses the existing million-row clean pool, 20 epochs, batches of up to 2,048 grouped by exact length, 18,976 trainable parameters and seven vocabulary items. These assumptions give 10,020 attempted batches and 519,244,640 prediction targets. These figures apply to all 39 jobs before compression and metadata.
+The [calculator](storage_estimate.py) uses the existing million-row clean pool, 20 epochs, batches of up to 256 grouped by exact length, 18,976 trainable parameters and seven vocabulary items. These assumptions give 78,380 attempted batches and 519,244,640 prediction targets. These figures apply to all 39 jobs before compression and metadata.
 
 | Raw payload | Per run | 39 comparable runs |
 |---|---:|---:|
 | Sentence visits | 0.32 GB | 12.48 GB |
-| Periodic model and Adam tensor payloads | 0.014 GB | 0.542 GB |
-| **Checkpoint and row subtotal** | **0.334 GB** | **13.022 GB** |
+| Periodic model and Adam tensor payloads | 0.076 GB | 2.966 GB |
+| **Checkpoint and row subtotal** | **0.396 GB** | **15.446 GB** |
 
-The table includes 61 scheduled checkpoints per run, including the initial state, 40 interval checkpoints and 20 epoch ends. Keeping only the initial state and 20 end-of-epoch checkpoints would use about 4.8 MB for weights and Adam moments, or 325 MB including the sentence records per run.
+The table includes 334 scheduled checkpoints per run, including the initial state, 313 interval checkpoints and 20 epoch ends. Keeping only the initial state and 20 end-of-epoch checkpoints would use about 4.8 MB for weights and Adam moments, or 325 MB including the sentence records per run.
 
 All units are decimal. These subtotals exclude batch and layer summaries, timing, checkpoint metadata, RNG states, extra examples, backups and compression. Measure actual bytes per step before deciding on disk capacity.
 

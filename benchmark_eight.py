@@ -118,16 +118,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--model", choices=MODELS, default="A")
+    modes.add_argument("--all", action="store_true", help="benchmark all 39 jobs together")
     modes.add_argument("--two-groups", nargs="?", const="all", choices=("all", "reviewed"),
-                       help="benchmark all 39 jobs or the 36 after review")
+                       help="compare the previous split into groups of up to 20")
     parser.add_argument("--cpu", action="store_true", help="small CPU functionality check only")
     args = parser.parse_args()
     device = torch.device("cpu") if args.cpu else select_device()
     torch.set_num_threads(4 if args.cpu else 1)
     width, rounds = (16, 1) if args.cpu else (BATCH, 3)
-    if not args.cpu and width != 2048:
-        parser.error("Update phase1/pilot.py to the 2048-row pilot first.")
-    if args.two_groups:
+    if args.all:
+        queue = jobs()
+    elif args.two_groups:
         queue = jobs()[3:] if args.two_groups == "reviewed" else jobs()
     else:
         queue = [j for j in jobs() if j.variant == args.model][:COUNT]
@@ -138,8 +139,9 @@ def main():
         print(f"GPU memory before training: {free / 2**20:,.0f} of {total / 2**20:,.0f} MiB free")
     print(backend, flush=True)
     sequential, grouped = 0., 0.
-    for start in range(0, len(queue), GROUP_SIZE):
-        sl = slice(start, start+GROUP_SIZE)
+    group_size = 20 if args.two_groups else GROUP_SIZE
+    for start in range(0, len(queue), group_size):
+        sl = slice(start, start+group_size)
         a, b = compare(queue[sl], datasets[sl], work, device)
         sequential += a
         grouped += b

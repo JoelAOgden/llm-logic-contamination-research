@@ -11,7 +11,7 @@ import torch
 
 from . import checkpoints as cp
 from .parallel import Group, Run, grouped_step
-from .pilot import jobs
+from .pilot import BATCH, jobs
 from .records import Records, step
 from .test_pilot import sample
 from .trainer import audit, train, train_group
@@ -93,18 +93,35 @@ class ParallelTests(unittest.TestCase):
             audit(path.parent, self.lengths, epochs=2)
             self.assertEqual(cp.load(path)["progress"]["examples"], 2*len(self.lengths))
 
+    def test_39_models_pause_and_resume_full_batches(self):
+        # Two full batches in the same length bucket, with different inputs per run.
+        ids = np.flatnonzero(self.lengths == 5)
+        self.assertGreater(len(ids), 1)
+        lengths = np.full(2*BATCH, 5, dtype=np.uint8)
+        items = [(job, self.root/job.name, self.data[ids[(np.arange(len(lengths))+i) % len(ids)]])
+                 for i, job in enumerate(jobs())]
+        stop = iter([False, True])
+        self.assertIsNone(train_group(items, lengths, CPU, lambda: next(stop), epochs=1))
+        for _, folder, _ in items:
+            self.assertEqual(cp.read_meta(cp.latest(folder))["progress"]["examples"], 256)
+        paths = train_group(items, lengths, CPU, lambda: False, epochs=1)
+        self.assertEqual(len(paths), 39)
+        for path in paths:
+            self.assertEqual(audit(path.parent, lengths, epochs=1)[0]["updates"], 2)
+            self.assertEqual(cp.read_meta(path)["progress"]["examples"], 512)
+
     def test_oom_retries_at_same_batch_size(self):
         seen = []
 
         def limited(items, *args):
             seen.append(len(items))
-            if len(items) > 10:
+            if len(items) > 20:
                 raise torch.OutOfMemoryError("HIP out of memory")
             return [folder for _, folder, _ in items]
 
-        items = [(j, self.root/j.name, self.data) for j in jobs()[:20]]
+        items = [(j, self.root/j.name, self.data) for j in jobs()]
         with (patch("phase1.trainer._train_together", side_effect=limited),
               patch("torch.cuda.empty_cache")):
             paths = train_group(items, self.lengths, torch.device("cuda"), lambda: False)
-        self.assertEqual(seen, [20, 10, 10])
+        self.assertEqual(seen, [39, 19, 20])
         self.assertEqual(paths, [f for _, f, _ in items])

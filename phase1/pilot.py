@@ -16,9 +16,9 @@ MODELS = {
     "C": Architecture(recurrent=False),
 }
 EPOCHS = 20
-GROUP_SIZE = 20
-BATCH = 2048
-# Keep earlier batch-128 checkpoints, summaries and review flags separate.
+GROUP_SIZE = 39
+BATCH = 256
+# Each batch size has a separate set of checkpoints and results.
 ROOT = PILOT.parents[2] / "pilot_runs" / f"batch_{BATCH}"
 INTERVAL = 250
 

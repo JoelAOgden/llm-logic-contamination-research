@@ -6,15 +6,20 @@
 
 The pilot asks how the frequency of a consistent logical error affects a model's ability to learn correct logic. Compare it with scattered errors at the same frequency. Use **13 training datasets and one shared clean test dataset**. Each of three model variants uses all 13 training datasets, giving **39 training runs**. The three existing projects remain references only.
 
-## Batch size and follow-up
+## Batch size comparison
 
-All 39 pilot runs use batches of up to **2,048 sentences**. On the RX 7900 XTX, Model A processed 24,223 rows per second at 2,048 versus 3,290 at 128 in the throughput benchmark, which excluded checkpoint writes. We chose 2,048 for speed. The benchmark did not measure learning quality.
+The first 39 runs used up to 2,048 sentences per batch. The follow-up repeats each run from its original initialisation with **256 sentences per batch**, using the same data, seed 704, 20 epochs and optimiser settings. Each length bucket keeps its final partial batch.
 
-With 20 epochs and partial batches grouped by sentence length, this gives 10,020 attempted updates per run, compared with 156,540 at 128. Interpret the pilot results at this batch size. A follow-up could repeat the clean, scattered-error and targeted-error comparisons at 128 and 512, holding the examples, seed and optimiser settings fixed. Compare the change from each batch size’s own clean baseline to see whether batch size affects sensitivity to rare errors. See the [batch size research](phase1/research/references.md#batch-size-and-learning).
+| Batch size | Attempts per epoch | Attempts per run | Results directory |
+|---:|---:|---:|---|
+| 2,048 | 501 | 10,020 | `pilot_runs/batch_2048` |
+| 256 | 3,919 | 78,380 | `pilot_runs/batch_256` |
+
+The two schedules expose the models to the same examples. Batch boundaries, update count and shuffled batch order change. Compare each error condition against its own clean baseline at each batch size. See the [batch size research](phase1/research/references.md#batch-size-and-learning).
 
 ## Grouped training
 
-The [overnight runner](phase1/RUNNING.md) trains up to 20 models together. It keeps the first three runs for review, followed by groups of 20 and 16 if all remaining runs are pending. Each model receives its own 2,048-row batch or the same smaller final batch within a length bucket. Each uses its own optimiser state, loss scale and clipping. Timing is shared across active runs, so group membership matters when interpreting training speed. The batch-size research question remains separate from this change in scheduling.
+The [overnight runner](phase1/RUNNING.md) starts the 39 follow-up runs together. Each model uses its own weights, optimiser state, loss scale and gradient clipping. The original 2,048-row runs used smaller groups. Group membership affects timing and can affect floating-point rounding, so use the recorded groups when comparing training performance.
 
 ## Training conditions
 

@@ -1,4 +1,4 @@
-"""Overnight training, recovery, review and checkpoint evaluation."""
+"""Overnight training, recovery and checkpoint evaluation."""
 import argparse
 import fcntl
 import json
@@ -143,19 +143,11 @@ def completed(folder, job):
     return last
 
 
-def campaign(folder, device, stop, proceed=False):
-    review = folder / "reviewed"
+def campaign(folder, device, stop):
     queue = jobs()
-    if proceed and not review.exists():
-        for job in queue[:3]:
-            last = completed(folder, job)
-            if not last or not (last / "evaluation" / "summary.json").exists():
-                raise SystemExit("The first three runs are not complete. Use ./overnight.sh")
-        cp.publish_text(review, "First three comparisons reviewed.\n")
-    eligible = queue if review.exists() else queue[:3]
     results = {}
     pending, unscored = [], []
-    for job in eligible:
+    for job in queue:
         if stop():
             return
         last = completed(folder, job)
@@ -216,10 +208,7 @@ def campaign(folder, device, stop, proceed=False):
         for job, last in zip(wave, paths):
             if stop() or not score(job, last):
                 return
-    summary(folder, {j.name: results[j.name] for j in eligible})
-    if not review.exists():
-        print(f"Review pause. See {folder / 'results.csv'}. After review use ./overnight.sh --continue")
-        return
+    summary(folder, {j.name: results[j.name] for j in queue})
     print("All 39 runs trained and evaluated.")
 
 
@@ -228,8 +217,7 @@ def main():
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--status", action="store_true")
     actions.add_argument("--smoke", action="store_true", help="Disposable recovery check only")
-    actions.add_argument("--continue", action="store_true", dest="proceed",
-                         help="Continue after reviewing the first three completed runs")
+    actions.add_argument("--continue", action="store_true", help=argparse.SUPPRESS)  # Legacy alias
     actions.add_argument("--evaluate", metavar="CHECKPOINT", type=Path,
                          help="Score a saved step directory separately")
     parser.add_argument("--cpu", action="store_true", help="For smoke or evaluation only")
@@ -253,7 +241,7 @@ def main():
                 if report:
                     print(json.dumps(report["all"], indent=2))
             else:
-                campaign(ROOT, device, stop, args.proceed)
+                campaign(ROOT, device, stop)
     if stop():
         print("Paused. Restart with the same command to resume from committed work.", flush=True)
 

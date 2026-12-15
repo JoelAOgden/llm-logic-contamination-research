@@ -88,8 +88,8 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(len({j.source for j in queue}), 13)
         self.assertTrue(all(j.source.exists() for j in queue))
         self.assertEqual({j.settings(CPU)["seed"] for j in queue}, {704})
-        self.assertEqual({j.settings(CPU)["batch"] for j in queue}, {2048})
-        self.assertEqual(ROOT.parts[-2:], ("pilot_runs", "batch_2048"))
+        self.assertEqual({j.settings(CPU)["batch"] for j in queue}, {256})
+        self.assertEqual(ROOT.parts[-2:], ("pilot_runs", "batch_256"))
         self.assertEqual([(j.variant, j.condition, j.count) for j in queue[:3]],
                          [("A", "clean", 0), ("A", "noise", 10000), ("A", "targeted", 10000)])
         lengths = np.tile(self.lengths, BATCH + 1)
@@ -170,7 +170,7 @@ class PilotTests(unittest.TestCase):
         self.run_small("signal")
         audit(folder, self.lengths, epochs=2)
 
-    def test_review_gate_and_queue_restart(self):
+    def test_all_models_together_and_queue_restart(self):
         # Use all 39 real job definitions with a tiny corpus and one epoch.
         from . import train as runner
         def verify_test(folder, labels, base):
@@ -182,15 +182,13 @@ class PilotTests(unittest.TestCase):
               patch.object(runner, "evaluate", side_effect=lambda p, d, s: evaluate(
                   p, d, s, (self.data, self.lengths, self.labels))),
               contextlib.redirect_stdout(io.StringIO())):
-            with self.assertRaises(SystemExit):
-                campaign(self.root, CPU, Stop(), proceed=True)
             campaign(self.root, CPU, Stop())
             self.assertEqual(calls.call_count, 1)
+            self.assertEqual([job.name for job, _, _ in calls.call_args.args[0]],
+                             [job.name for job in jobs()])
+            self.assertFalse((self.root / "reviewed").exists())
             campaign(self.root, CPU, Stop())
             self.assertEqual(calls.call_count, 1)
-            campaign(self.root, CPU, Stop(), proceed=True)
-            campaign(self.root, CPU, Stop())
-            self.assertEqual([len(call.args[0]) for call in calls.call_args_list], [3, 20, 16])
             self.assertEqual(len((self.root/"results.csv").read_text().splitlines()), 40)
 
     def test_evaluation(self):
