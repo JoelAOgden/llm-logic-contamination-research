@@ -15,9 +15,10 @@ class LauncherTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name) / "pilot copy"
+        self.root = Path(temp.name) / "pilot"
         self.root.mkdir()
-        self.env = dict(os.environ, PATH=f"{self.root}:{os.environ['PATH']}",
+        self.env = dict(os.environ, HOME=str(Path(temp.name) / "home"),
+                        PATH=f"{self.root}:{os.environ['PATH']}",
                         PYTHONPATH="", ROCR_VISIBLE_DEVICES="0,1")
         self.launcher = self.root / "overnight.sh"
         script = (Path(__file__).resolve().parents[1] / "overnight.sh").read_text()
@@ -39,7 +40,19 @@ assert os.environ["ROCR_VISIBLE_DEVICES"] == "0"
 __version__ = "2.8.0+rocm6.4"
 version = SimpleNamespace(hip="6.4.43483")
 cuda = SimpleNamespace(device_count=lambda: int(os.getenv("VISIBLE", "1")),
+                       get_device_properties=lambda _: SimpleNamespace(name="7900 XTX", gcnArchName="gfx1100"),
                        get_device_name=lambda _: "Radeon RX 7900 XTX")
+class Probe:
+    def __mul__(self, factor):
+        assert factor == 7
+        return self
+    def tolist(self):
+        if os.getenv("BAD_KERNEL"):
+            raise RuntimeError("HIP error: invalid device function")
+        return [0, 7, 14]
+def arange(n, device):
+    assert n == 3 and device == 0
+    return Probe()
 """)
         (self.root / "numpy.py").write_text('__version__ = "1.26.4"')
         (self.root / "phase1").mkdir()
@@ -82,6 +95,36 @@ if __name__ == "__main__":
         self.assertIn("pip install torch==2.8.0+rocm6.4 --index-url https://download.pytorch.org/whl/rocm6.4", output)
         self.assertIn("pip install numpy==1.26.4", output)
         self.assertNotIn("triton", output)
+
+    def test_space_in_parent_uses_separate_environment_without_moving_data(self):
+        self.tool(".pilot-rocm64/bin/python", "exit 94")
+        old = self.root
+        self.root = old.parent / "reduced batching" / "pilot"
+        self.root.parent.mkdir()
+        old.rename(self.root)
+        self.launcher = self.root / "overnight.sh"
+        self.env["PATH"] = f"{self.root}:{os.environ['PATH']}"
+        marker = self.root / "pilot_runs" / "batch_256" / "marker"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("existing")
+        result = self.launch("--smoke")
+        self.assertIn("train --smoke", result.stdout)
+        env = Path(self.env["HOME"]) / ".local/share/llm-logic-contamination-research/rocm64"
+        self.assertTrue((env / "bin/python").is_file())
+        self.assertNotIn(" ", str(env))
+        self.assertEqual(marker.read_text(), "existing")
+        self.assertIn("exit 94", (self.root / ".pilot-rocm64/bin/python").read_text())
+        (self.root / "make-venv").unlink()
+        self.assertIn("train", self.launch().stdout)
+
+    def test_bad_kernel_stops_before_training(self):
+        self.env["BAD_KERNEL"] = "yes"
+        result = self.launch(check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("gfx1100", result.stderr)
+        self.assertIn("invalid device function", result.stderr)
+        self.assertNotIn("train", result.stdout)
+        self.assertIn("train --status", self.launch("--status").stdout)
 
     def test_only_numpy_missing(self):
         self.installed("torch", "2.8.0+rocm6.4")
