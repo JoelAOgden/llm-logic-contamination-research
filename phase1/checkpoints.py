@@ -1,4 +1,4 @@
-"""A checkpoint and the records since its predecessor commit as one directory."""
+"""Atomically publish resumable state with compact training totals."""
 import hashlib
 import json
 import os
@@ -46,21 +46,17 @@ def save(folder, model, optimizer, scaler, progress, settings, records, reason):
     gpu = next(model.parameters()).is_cuda
     payload = dict(settings=settings, progress=progress, weights=model.state_dict(),
                    optimizer=optimizer.state_dict(), scaler=scaler.state_dict(),
+                   summary=records.summary(),
                    rng=torch.get_rng_state(), gpu_rng=torch.cuda.get_rng_state() if gpu else None)
     with tempfile.TemporaryDirectory(dir=folder, prefix=".partial-") as tmp:
         stage = Path(tmp) / "checkpoint"
         stage.mkdir()
-        files = {}
-        for name in (["state.pt", "records.npz"] if n else ["state.pt"]):
-            with (stage / name).open("wb") as f:
-                if name == "state.pt":
-                    torch.save(payload, f)
-                else:
-                    records.write(f)
-                f.flush()
-                os.fsync(f.fileno())
-            files[name] = digest(stage / name)
-        meta = dict(progress=progress, previous=n-len(records.batches) if n else None,
+        with (stage / "state.pt").open("wb") as f:
+            torch.save(payload, f)
+            f.flush()
+            os.fsync(f.fileno())
+        files = {"state.pt": digest(stage / "state.pt")}
+        meta = dict(progress=progress, previous=n-records.batches if n else None,
                     reason=reason, sha256=files, checkpoint_seconds=time.monotonic()-start)
         publish_text(stage / "commit.json", json.dumps(meta, indent=2))
         stage.rename(dest)
@@ -74,11 +70,13 @@ def read_meta(path):
 
 def load(path, settings=None):
     meta = read_meta(path)
-    names = ["state.pt", "records.npz"] if meta["progress"]["attempt"] else ["state.pt"]
-    for name in names:
-        if digest(path / name) != meta["sha256"][name]:
-            raise ValueError(f"Checkpoint checksum failed at {path / name}. Restore from backup.")
+    if digest(path / "state.pt") != meta["sha256"]["state.pt"]:
+        raise ValueError(f"Checkpoint checksum failed at {path / 'state.pt'}. Restore from backup.")
     payload = torch.load(path / "state.pt", map_location="cpu", weights_only=True)
+    # Older checkpoints keep totals and row logs in a separate, checksummed file.
+    if "summary" not in payload and meta["progress"]["attempt"]:
+        if digest(path / "records.npz") != meta["sha256"]["records.npz"]:
+            raise ValueError(f"Checkpoint checksum failed at {path / 'records.npz'}. Restore from backup.")
     if payload["progress"] != meta["progress"] or path != snapshot_path(
             path.parent, payload["progress"]["attempt"]):
         raise ValueError(f"Checkpoint progress mismatch in {path}")

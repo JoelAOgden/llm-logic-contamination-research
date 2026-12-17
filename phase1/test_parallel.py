@@ -12,7 +12,7 @@ import torch
 from . import checkpoints as cp
 from .parallel import Group, Run, grouped_step
 from .pilot import BATCH, jobs
-from .records import Records, step
+from .records import step
 from .test_pilot import sample
 from .trainer import audit, train, train_group
 
@@ -43,17 +43,12 @@ class ParallelTests(unittest.TestCase):
         packed = [Run(job, CPU) for job in self.queue]
         group = Group(packed)
         ids = np.arange(4)
-        records = [Records() for _ in packed]
         for length in (55, 17):
-            visits, stats, keys = grouped_step(group, packed, datasets, ids, length, CPU, records)
+            scores = grouped_step(group, packed, datasets, ids, length, CPU)
             for i, (a, b) in enumerate(zip(serial, packed)):
-                info, rows, values, names = step(a.model, a.opt, a.scaler, datasets[i],
-                                                 ids, length, a.state, CPU)
+                single = step(a.model, a.opt, a.scaler, datasets[i], ids, length, a.state, CPU)
                 self.assertEqual(a.state, b.state)
-                self.assertEqual(list(keys), list(names))
-                np.testing.assert_allclose(visits[i]["loss_sum"], rows["loss_sum"], rtol=1e-5)
-                np.testing.assert_allclose(stats[i], values, rtol=2e-4, atol=1e-5)
-                np.testing.assert_allclose(records[i].batches[-1][:15], info[:15], rtol=1e-5)
+                np.testing.assert_allclose(scores[i], single, rtol=1e-5)
                 for p, q in zip(a.model.parameters(), b.model.parameters()):
                     torch.testing.assert_close(p.grad, q.grad, rtol=2e-4, atol=1e-6)
                     torch.testing.assert_close(p, q, rtol=2e-4, atol=1e-6)

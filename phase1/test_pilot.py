@@ -7,7 +7,7 @@ import signal
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 import torch
@@ -17,7 +17,6 @@ from .evaluate import completion, evaluate
 from .language import encode
 from .model import Architecture, LogicLM
 from .pilot import BATCH, MODELS, ROOT, SEED, batches, jobs
-from .records import Capture
 from .train import Stop, campaign, exclusive
 from .trainer import audit, train, train_group
 
@@ -71,7 +70,7 @@ class PilotTests(unittest.TestCase):
             for k, p in model.state_dict().items():
                 self.assertTrue(torch.equal(reference[k], p))
             visible = []
-            record = Capture()
+            record = Mock()
             record.attention = lambda w: visible.extend((w[0, 0] > 0).sum(-1).tolist())
             logits = model(x, record)
             self.assertEqual(visible, [min(i+1, cfg.window) for i in range(55)])
@@ -115,6 +114,7 @@ class PilotTests(unittest.TestCase):
 
     def test_pause_resume(self):
         full = cp.load(self.run_small("full"))
+        expected = audit(self.root/"full", self.lengths, epochs=2)
         for name, stop_after in (("mid", 2), ("interval", 3), ("epoch", 4)):
             self.assertIsNone(self.run_small(name, stop_after))
             folder = self.root/name
@@ -128,24 +128,49 @@ class PilotTests(unittest.TestCase):
             for k, state in full["optimizer"]["state"].items():
                 for field, p in state.items():
                     self.assertTrue(torch.equal(p, resumed["optimizer"]["state"][k][field]))
-            self.assertEqual(len(audit(folder, self.lengths, epochs=2)), 2)
-            for field in ("visits", "layers"):
-                def read(path):
-                    chunks = []
-                    for snapshot in cp.snapshots(path)[1:]:
-                        with np.load(snapshot / "records.npz") as f:
-                            chunks.append(f[field])
-                    return np.concatenate(chunks)
-                np.testing.assert_array_equal(read(folder), read(self.root/"full"))
+            self.assertFalse(list(folder.glob("step_*/records.npz")))
+            actual = audit(folder, self.lengths, epochs=2)
+            self.assertEqual(expected, actual)
+            self.assertEqual(set(resumed["summary"]), {"order", "loss_sum", "correct"})
+
+    def test_resume_with_legacy_records(self):
+        self.run_small("legacy", 2)
+        folder = self.root / "legacy"
+        last = cp.latest(folder)
+        saved = cp.load(last)
+        summary = saved.pop("summary")
+        # Recreate the original checkpoint layout for the two completed batches.
+        rows = np.concatenate([ids for _, ids in batches(self.lengths, 0)[:2]])
+        visits = np.zeros(len(rows), dtype=[("row", "i4"), ("loss_sum", "f4"),
+                                            ("targets", "i4"), ("correct", "i4")])
+        visits["row"] = rows + 1
+        visits["targets"] = self.lengths[rows]
+        visits["loss_sum"] = summary["loss_sum"] / len(rows)
+        remaining = summary["correct"]
+        for v in visits:
+            v["correct"] = min(remaining, v["targets"])
+            remaining -= int(v["correct"])
+        torch.save(saved, last / "state.pt")
+        np.savez_compressed(last / "records.npz", visits=visits)
+        meta = cp.read_meta(last)
+        meta["sha256"] = {n: cp.digest(last/n) for n in ("records.npz", "state.pt")}
+        cp.publish_text(last / "commit.json", json.dumps(meta))
+        self.run_small("legacy")
+        self.assertEqual(len(audit(folder, self.lengths, epochs=2)), 2)
+        self.assertEqual(list(folder.glob("step_*/records.npz")), [last / "records.npz"])
+        with (last / "records.npz").open("ab") as f:
+            f.write(b"damage")
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            audit(folder, self.lengths, epochs=2)
 
     def test_write_failure_and_corruption(self):
         self.run_small("run", 2)
         last = cp.latest(self.root/"run")
-        with patch("phase1.records.Records.write", side_effect=OSError("disk full")):
+        with patch("phase1.checkpoints.torch.save", side_effect=OSError("disk full")):
             with self.assertRaises(OSError):
                 self.run_small("run")
         self.assertEqual(last, cp.latest(self.root/"run"))
-        with (last/"records.npz").open("ab") as f:
+        with (last/"state.pt").open("ab") as f:
             f.write(b"damage")
         with self.assertRaisesRegex(ValueError, "checksum"):
             self.run_small("run")

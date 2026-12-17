@@ -48,8 +48,8 @@ class Session(Run):
         self.last = cp.save(self.folder, self.model, self.opt, self.scaler, self.state,
                             self.settings, self.records, reason)
         if self.records.batches:
-            loss = sum(v["loss_sum"].sum(dtype=float) for v in self.records.visits)
-            tokens = sum(v["targets"].sum() for v in self.records.visits)
+            loss = self.records.loss_sum
+            tokens = self.records.tokens
             print(f"{self.job.name} | {self.last.name} | epochs {self.state['epoch']}/"
                   f"{self.settings['epochs']} | loss {loss/tokens:.5f} | skips "
                   f"{self.state['attempt']-self.state['updates']}", flush=True)
@@ -59,7 +59,6 @@ class Session(Run):
 def _train_together(items, lengths, device, stop, epochs, interval):
     runs = [Session(job, folder, data, device, epochs) for job, folder, data in items]
     total_tokens = int(lengths.sum())
-    ids = None
     active = runs
     try:
         # A stop during a series of atomic saves can leave some jobs further ahead.
@@ -101,14 +100,11 @@ def _train_together(items, lengths, device, stop, epochs, interval):
                 length, ids = plan[offset]
                 if group is None:
                     r = active[0]
-                    r.records.append(*step(r.model, r.opt, r.scaler, r.data, ids, length, r.state, device))
-                    s = r.state
-                    s["skipped_in_row"] = s["skipped_in_row"]+1 if r.records.batches[-1][-2] else 0
-                    if s["skipped_in_row"] >= 20:
-                        raise FloatingPointError("20 consecutive skipped updates")
+                    scores = [step(r.model, r.opt, r.scaler, r.data, ids, length, r.state, device)]
                 else:
-                    grouped_step(group, active, datasets, ids, length, device,
-                                 records=[r.records for r in active])
+                    scores = grouped_step(group, active, datasets, ids, length, device)
+                for r, score in zip(active, scores, strict=True):
+                    r.records.append(ids, length, score)
                 finished = offset+1 == steps
                 if finished or (attempt+1) % interval == 0:
                     for r in active:
@@ -125,9 +121,7 @@ def _train_together(items, lengths, device, stop, epochs, interval):
         return [r.last for r in runs]
     except Exception:
         for r in active:
-            event(r.folder, "failed", checkpoint=r.last.name, error=traceback.format_exc(),
-                  rows=[] if ids is None else (ids+1).tolist(),
-                  inputs=[] if ids is None else r.data[ids, :length+1].tolist())
+            event(r.folder, "failed", checkpoint=r.last.name, error=traceback.format_exc())
         raise
 
 
@@ -163,58 +157,65 @@ def train(job, folder, data, lengths, device, stop, epochs=EPOCHS, interval=INTE
     return result[0] if result else None
 
 
+def segment_totals(path, saved, segment):
+    """Check sampler order for both compact and previously logged runs."""
+    if "summary" in saved:
+        summary = saved["summary"]
+        expected = Records()
+        for length, ids in segment:
+            expected.append(ids, length, (0, 0))
+        if expected.order.hexdigest() != summary["order"]:
+            raise ValueError(f"Sampler mismatch at {path}")
+        return summary["loss_sum"], summary["correct"]
+
+    # Pre-update checkpoints have a separately checksummed per-row archive.
+    with np.load(path / "records.npz") as f:
+        visits = f["visits"]
+    rows = np.concatenate([ids for _, ids in segment])
+    if not np.array_equal(visits["row"], rows + 1):
+        raise ValueError(f"Sampler mismatch at {path}")
+    return float(visits["loss_sum"].sum(dtype=float)), int(visits["correct"].sum())
+
+
 def audit(folder, lengths, epochs=EPOCHS):
-    """Reconstruct every epoch's expected visit order and verify the stored summaries."""
+    """Check the checkpoint chain and reconstruct per-epoch training metrics."""
     if cp.latest(folder) is None:
         raise ValueError("No checkpoints")
-    seen = updates = examples = tokens = 0
+    seen = updates = examples = tokens = offset = 0
     per_epoch = []
     for path in cp.snapshots(folder):
-        meta = cp.read_meta(path)
-        p = meta["progress"]
-        if cp.digest(path / "state.pt") != meta["sha256"]["state.pt"]:
-            raise ValueError(f"Damaged state in {path}")
+        saved = cp.load(path)
+        p = saved["progress"]
         if not p["attempt"]:
             continue
-        if cp.digest(path / "records.npz") != meta["sha256"]["records.npz"]:
-            raise ValueError(f"Damaged records in {path}")
-        with np.load(path / "records.npz") as f:
-            b, v = f["batches"], f["visits"]
-            if f["layers"].shape != (len(b), len(f["columns"])):
-                raise ValueError(f"Layer record mismatch in {path}")
-        if b[0]["batch"] == 1:
+        if offset == 0:
             plan = batches(lengths, len(per_epoch))
-            offset = 0
             total_loss = correct = targets = 0
-        segment = plan[offset:offset+len(b)]
-        row_ids = np.concatenate([ids for _, ids in segment])
-        ends = b["size"].cumsum()
-        starts = np.r_[0, ends[:-1]]
-        if not (len(segment) == len(b) and
-                np.array_equal(b["batch"], np.arange(offset+1, offset+len(b)+1)) and
-                np.all(b["epoch"] == len(per_epoch)+1) and
-                np.array_equal(b["attempt"], np.arange(seen+1, seen+len(b)+1)) and
-                np.array_equal(b["updates"], updates+(~b["skipped"]).cumsum()) and
-                np.array_equal(b["size"], [len(ids) for _, ids in segment]) and
-                np.array_equal(v["row"], row_ids+1) and
-                np.array_equal(v["targets"], lengths[row_ids]) and
-                np.allclose(b["loss_sum"], np.add.reduceat(v["loss_sum"], starts, dtype=float)) and
-                np.array_equal(b["correct"], np.add.reduceat(v["correct"], starts))):
-            raise ValueError(f"Record mismatch at {path}")
-        offset += len(b)
-        seen += len(b)
-        updates += int((~b["skipped"]).sum())
-        examples += len(v)
-        tokens += int(v["targets"].sum())
-        total_loss += float(b["loss_sum"].sum())
-        correct += int(b["correct"].sum())
-        targets += int(v["targets"].sum())
-        if [seen, updates, examples, tokens] != [p[k] for k in ("attempt","updates","examples","tokens")]:
-            raise ValueError(f"Counter mismatch at {path}")
+        count = p["attempt"] - seen
+        segment = plan[offset:offset+count]
+        if count <= 0 or len(segment) != count or not updates <= p["updates"] <= updates + count:
+            raise ValueError(f"Unexpected sampler position at {path}")
+        loss, hits = segment_totals(path, saved, segment)
+        size = sum(len(ids) for _, ids in segment)
+        n = sum(length * len(ids) for length, ids in segment)
+        if not np.isfinite(loss) or not 0 <= hits <= n:
+            raise ValueError(f"Invalid training totals at {path}")
+        total_loss += loss
+        correct += hits
+        targets += n
+        examples += size
+        tokens += n
+        seen += count
+        updates = p["updates"]
+        offset += count
         if offset == len(plan):
             per_epoch.append(dict(epoch=len(per_epoch)+1, checkpoint=path.name,
                                   loss=total_loss/targets, accuracy=correct/targets,
                                   updates=updates, skipped=seen-updates))
+            offset = 0
+        if (examples, tokens, len(per_epoch), offset) != (
+                p["examples"], p["tokens"], p["epoch"], p["batch"]):
+            raise ValueError(f"Counter mismatch at {path}")
     if len(per_epoch) != epochs or examples != len(lengths)*epochs:
         raise ValueError("Incomplete training history")
     cp.publish_text(folder / "epochs.json", json.dumps(per_epoch, indent=2))

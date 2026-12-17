@@ -1,6 +1,5 @@
-"""Vectorised training steps with separate optimisers and model-local statistics."""
+"""Vectorised training steps with separate optimisers and per-model loss and accuracy totals."""
 import copy
-from time import perf_counter
 
 import numpy as np
 import torch
@@ -9,7 +8,7 @@ from torch.nn import functional as F
 
 from .model import LogicLM
 from .pilot import MODELS, SEED
-from .records import Capture, Timer, VISIT
+from .records import apply_update, totals
 
 
 class Run:
@@ -121,106 +120,23 @@ class Group:
         return self.model(x, capture)
 
 
-@torch.no_grad()
-def summaries(capture, scales):
-    """Same statistics as Capture.summarise, reducing within each model only."""
-    n = len(scales)
-    result = {}
-    for name, tensors in capture.values.items():
-        for suffix, values in (("", tensors), (".grad", [x.grad for x in tensors])):
-            a = torch.cat(values, dim=1).float().reshape(n, -1)
-            if suffix:
-                a.div_(scales[:, None])
-            low, high = torch.aminmax(a, dim=1)
-            std, mean = torch.std_mean(a, dim=1, unbiased=False)
-            result[name + suffix] = torch.stack((
-                mean.new_full((n,), a.size(1)), mean, std, low, high,
-                a.square().mean(1).sqrt(), (a == 0).sum(1), (~a.isfinite()).sum(1)), 1)
-            del a
-    for name, tensors in capture.entropy.items():
-        entropy = torch.cat(tensors, dim=2).unflatten(0, (n, -1)).mean((1, 3))
-        for head, value in enumerate(entropy.unbind(1)):
-            result[name + str(head)] = value[:, None]
-    return result
-
-
-def grouped_step(group, runs, datasets, ids, length, device, records=None):
-    started = perf_counter()
+def grouped_step(group, runs, datasets, ids, length, device):
     n = len(runs)
-    batch = torch.from_numpy(np.concatenate([data[ids, :length+1] for data in datasets]))
-    load_ms = (perf_counter()-started)*1000
-    timer = Timer(device.type == "cuda")
-    batch = batch.to(device=device, dtype=torch.long)
-    timer.mark()
+    rows = np.concatenate([data[ids, :length+1] for data in datasets])
+    batch = torch.as_tensor(rows, device=device, dtype=torch.long)
     for run in runs:
         run.opt.zero_grad(set_to_none=True)
-    capture = Capture()
     with torch.autocast(device.type, dtype=torch.float16, enabled=runs[0].scaler.is_enabled()):
-        logits = group(batch[:, :-1], capture)
+        logits = group(batch[:, :-1])
         losses = F.cross_entropy(logits.transpose(1, 2), batch[:, 1:], reduction="none")
         means = losses.reshape(n, -1).mean(1)
-    timer.mark()
     # Sum independently scaled means so gradients are never divided by group size.
     scaled = [run.scaler.scale(loss) for run, loss in zip(runs, means.unbind())]
     torch.stack(scaled).sum().backward()
     if not means.isfinite().all().item():
         raise FloatingPointError("Nonfinite training loss")
-    scales = [run.scaler.get_scale() for run in runs]
     for run in runs:
         run.scaler.unscale_(run.opt)
-    timer.mark()
-    gradients = {}
-    for name, layer in group.layers.items():
-        grad = torch.stack([p.grad for p in layer.weights]).flatten(1)
-        gradients[name] = torch.stack((grad.norm(dim=1), grad.new_zeros(n),
-                                       (~grad.isfinite()).sum(1)), 1)
-    updates = []
-    for run, scale in zip(runs, scales):
-        norm = nn.utils.clip_grad_norm_(run.model.parameters(), 1.0,
-                                        error_if_nonfinite=not run.scaler.is_enabled())
-        run.scaler.step(run.opt)
-        run.scaler.update()
-        next_scale = run.scaler.get_scale()
-        skipped = next_scale < scale
-        if not skipped and not torch.isfinite(norm).item():
-            raise FloatingPointError("Nonfinite gradient norm on an applied update")
-        run.state["attempt"] += 1
-        run.state["updates"] += int(not skipped)
-        run.state["batch"] += 1
-        run.state["examples"] += len(ids)
-        run.state["tokens"] += len(ids)*length
-        run.state["skipped_in_row"] = run.state["skipped_in_row"]+1 if skipped else 0
-        if run.state["skipped_in_row"] >= 20:
-            raise FloatingPointError(f"{run.job.name} skipped 20 consecutive updates")
-        updates.append((float(norm), scale, next_scale, skipped))
-    timer.mark()
-    with torch.no_grad():
-        metrics = summaries(capture, torch.tensor(scales, device=device))
-        for name, layer in group.layers.items():
-            before = layer.weight.flatten(1)
-            delta = torch.stack(list(layer.weights)).flatten(1) - before
-            metrics["param." + name] = torch.cat((before.norm(dim=1, keepdim=True),
-                                                   delta.norm(dim=1, keepdim=True),
-                                                   gradients[name]), 1)
-        values = torch.cat(list(metrics.values()), 1).cpu().numpy()
-        scores = torch.stack((losses.sum(1), (logits.argmax(-1) == batch[:, 1:]).sum(1)), 1)
-        scores = scores.reshape(n, len(ids), 2).cpu().numpy()
-    visits = np.empty((n, len(ids)), dtype=VISIT)
-    visits["row"], visits["targets"] = ids+1, length
-    visits["loss_sum"], visits["correct"] = scores[:, :, 0], scores[:, :, 1]
-    if records is not None:
-        transfer, forward, backward, update = timer.intervals()
-        elapsed = (perf_counter()-started)*1000
-        recording = max(0, elapsed-load_ms-transfer-forward-backward-update)
-        for i, run in enumerate(runs):
-            s = run.state
-            norm, scale, next_scale, skipped = updates[i]
-            # Wall time is shared. Throughput is for this model's rows alone.
-            info = (s["epoch"]+1, s["batch"], s["attempt"], s["updates"], s["examples"],
-                    s["tokens"], len(ids), length, visits[i]["correct"].sum(),
-                    visits[i]["loss_sum"].sum(dtype=float), norm, min(1., 1./(norm+1e-6)),
-                    scale, next_scale, run.opt.param_groups[0]["lr"], load_ms, transfer, forward,
-                    backward, update, recording, elapsed, 1000*len(ids)/elapsed,
-                    1000*len(ids)*length/elapsed, skipped, False)
-            records[i].append(info, visits[i], values[i], metrics.keys())
-    return visits, values, metrics.keys()
+    for run in runs:
+        apply_update(run.model, run.opt, run.scaler, run.state, len(ids), length)
+    return totals(logits, batch[:, 1:], losses, n)

@@ -12,7 +12,7 @@ import torch
 
 from phase1.parallel import Group, Run, grouped_step
 from phase1.pilot import BATCH, GROUP_SIZE, MODELS, SEED, jobs, read_rows
-from phase1.records import Records, step
+from phase1.records import step
 from phase1.train import select_device
 
 COUNT = 8
@@ -41,16 +41,15 @@ def load_work(queue, width, rounds):
 
 
 def run_round(group, runs, datasets, work, device):
-    records = [Records() for run in runs]
+    losses = []
     for length, ids in work:
         if group:
-            grouped_step(group, runs, datasets, ids, length, device, records)
+            scores = grouped_step(group, runs, datasets, ids, length, device)
         else:
-            for run, data, record in zip(runs, datasets, records):
-                record.append(*step(run.model, run.opt, run.scaler, data, ids,
-                                    length, run.state, device))
-    return np.array([[rows["loss_sum"].mean(dtype=float)/length
-                      for rows, (length, _) in zip(record.visits, work)] for record in records])
+            scores = [step(run.model, run.opt, run.scaler, data, ids, length, run.state, device)
+                      for run, data in zip(runs, datasets)]
+        losses.append([loss / (len(ids) * length) for loss, _ in scores])
+    return np.array(losses).T
 
 
 def measure(queue, datasets, work, device, grouped):
@@ -91,7 +90,7 @@ def compare(queue, datasets, work, device):
     rows = width * len(LENGTHS) * len(queue)
     counts = {m: sum(j.variant == m for j in queue) for m in MODELS}
     print(f"{len(queue)} x {width:,} | {counts} | {len(work)} rounds of {rows:,} total rows "
-          "| training statistics on | no disk writes", flush=True)
+          "| loss and accuracy totals | no disk writes", flush=True)
     print("Mode         Seconds   Total rows/s   Speedup   Skips   Peak MiB   Reserved MiB", flush=True)
     for grouped in (False, True):
         mode = "Grouped" if grouped else "Sequential"

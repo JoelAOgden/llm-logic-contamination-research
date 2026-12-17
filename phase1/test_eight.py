@@ -27,19 +27,15 @@ class EightTests(unittest.TestCase):
                             dtype=np.uint8)
             self.datasets.append(rows)
 
-    def test_individual_updates_and_statistics(self):
+    def test_individual_updates_and_totals(self):
         serial = [Run(job, CPU) for job in self.queue]
         packed = [Run(job, CPU) for job in self.queue]
         group = Group(packed)
         for ids in (self.ids, self.ids[:2]):
-            visits, stats, keys = grouped_step(group, packed, self.datasets, ids, 5, CPU)
+            scores = grouped_step(group, packed, self.datasets, ids, 5, CPU)
             for i, (a, b) in enumerate(zip(serial, packed)):
-                info, rows, values, names = step(a.model, a.opt, a.scaler, self.datasets[i],
-                                                ids, 5, a.state, CPU)
-                self.assertEqual(list(keys), list(names))
-                for field in rows.dtype.names:
-                    np.testing.assert_allclose(visits[i][field], rows[field], atol=1e-5)
-                np.testing.assert_allclose(stats[i], values, rtol=1e-4, atol=1e-5)
+                single = step(a.model, a.opt, a.scaler, self.datasets[i], ids, 5, a.state, CPU)
+                np.testing.assert_allclose(scores[i], single, rtol=1e-5)
                 self.assertEqual(a.state["updates"], b.state["updates"])
                 for p, q in zip(a.model.parameters(), b.model.parameters()):
                     torch.testing.assert_close(p, q, rtol=1e-4, atol=1e-6)

@@ -33,14 +33,14 @@ python3 -m phase1.train --smoke --cpu
 
 ## Optional batch comparison
 
-Stop the overnight runner before benchmarking. For an older ZIP copy with the current ROCm environment, replace only `benchmark_batch.py` in the project root. These commands start fresh models in memory and leave the pilot settings and checkpoints alone.
+Stop the overnight runner before benchmarking. For ZIP installations, update the benchmark scripts and `phase1` together. These commands start fresh models in memory and leave the pilot settings and checkpoints alone.
 
 ```sh
 .pilot-rocm64/bin/python benchmark_batch.py --sizes 2048 4096 8192 16384 32768
 .pilot-rocm64/bin/python benchmark_batch.py --learn-rows 1000000 --sizes 128 512 2048 --epochs 1
 ```
 
-The first command times training with statistics enabled, excluding checkpoint writes. It reports median throughput relative to the smallest batch selected. Every size sees the same five length groups. Timing reuses shuffled rows when a group runs out. The full sweep starts at 128 if you omit `--sizes`. CPU and MPS default to sizes up to 2,048.
+The first command times training with loss and accuracy totals, excluding checkpoint writes. It reports median throughput relative to the smallest batch selected. Every size sees the same five length groups. Timing reuses shuffled rows when a group runs out. The full sweep starts at 128 if you omit `--sizes`. CPU and MPS default to sizes up to 2,048.
 
 The second command compares learning at a fixed example count. Each size starts from seed 704 and uses every selected clean row once per epoch, including partial batches. Batch order can change with size. Updates and skipped steps are cumulative. Each epoch ends with 2,048 new seven-operator prompts, excluding equation prefixes in training and final testing. PairLoss measures log loss among the two possible single-bit answers including EOS. Lower is better. Accuracy breaks down into 512 target zeroes ending in `&& 0`, 512 other zeroes and 1,024 ones. Always predicting the same bit scores 50%. This check covers clean forced-choice accuracy only. It cannot establish the effect of contamination or replace the full evaluation.
 
@@ -52,7 +52,7 @@ Pause the overnight runner before benchmarking. This compares all 39 models trai
 .pilot-rocm64/bin/python benchmark_eight.py --all
 ```
 
-With no arguments the script compares eight models. The optional `--two-groups` mode keeps the earlier limit of 20 models per group. All modes warm up and reset to seed 704 before timing the same data, one model at a time and then together. Timing covers three rounds of five sentence lengths at 512 rows per model. It includes training statistics and excludes dataset loading, checkpoint writes and evaluation. The benchmark discards its models. Resume the pilot with `./overnight.sh`.
+With no arguments the script compares eight models. The optional `--two-groups` mode keeps the earlier limit of 20 models per group. All modes warm up and reset to seed 704 before timing the same data, one model at a time and then together. Timing covers three rounds of five sentence lengths at 512 rows per model. It includes loss and accuracy totals and excludes dataset loading, checkpoint writes and evaluation. The benchmark discards its models. Resume the pilot with `./overnight.sh`.
 
 Speedup divides median sequential time by median grouped time. The combined figure uses the sums of the group medians. Check skipped updates, batch loss differences and peak memory alongside throughput. Peak reserved memory includes PyTorch's allocator cache. Unlike the overnight runner, the benchmark stops if the requested group exceeds available memory. The optional `--cpu` check uses 16 rows per model and one round.
 
@@ -60,11 +60,11 @@ Speedup divides median sequential time by median grouped time. The combined figu
 
 All runs share seed 704, one million sentences, 60 epochs and batches of up to 512 grouped by exact length. The runner keeps partial batches, shuffles rows and batches per epoch and resets attention state between sentences. Cross-entropy uses next-token predictions including EOS, with no start token. AdamW uses constant learning rate 0.001, weight decay 0.01 and gradient norm clipping at 1.0. The GPU uses FP16 autocast, gradient scaling and FP32 parameters.
 
-Each model keeps its own weights, loss scaler, AdamW moments and gradient clipping. Grouped attention respects each model's window and recurrence setting. Checkpoint records retain individual losses, gradients, activation statistics and visits. Batch timings measure the shared operation, while throughput counts the rows and tokens for the individual model. Count shared elapsed time once when comparing total training cost. Floating-point differences can accumulate between grouped and sequential training.
+Each model keeps its own weights, loss scaler, AdamW moments and gradient clipping. Grouped attention respects each model's window and recurrence setting. The trainer accumulates total loss and correct token counts between saves. It omits detailed per-sentence, timing, gradient and activation logs. Floating-point differences can accumulate between grouped and sequential training.
 
 Each run has its own directory in `pilot_runs/batch_512_windows_7_14_21_epochs_60`. Each epoch has 1,965 attempted batches, giving 117,900 attempts over 60 epochs. Checkpoint directories appear at initialisation, after every 250 attempted batches, after each epoch and on a clean stop. Ctrl+C finishes the current batch and saves progress for each active model. After the pause message, restarting resumes at the next batch even within an epoch. A sudden interruption may replay up to 250 batches from the latest complete checkpoint. GPU numerical results may vary slightly across restarts. A failed checksum stops the run for investigation. Preserve the whole run folder and keep a backup.
 
-Each `step_*` directory includes `state.pt` and `commit.json`. All except the initial checkpoint contain `records.npz` with only the new batches, sentence visits and layer summaries. Row numbers start at one. The runner writes a temporary directory, flushes the files and publishes it by atomic rename. A second runner cannot write to the same project concurrently. The [recording notes](research/training-records.md) explain the storage estimates. Review free space after the first run.
+Each `step_*` directory includes `state.pt` and `commit.json`. The training totals and a check of the sampled row order are part of `state.pt`. Older checkpoints with `records.npz` can resume under the same campaign settings. Keep those files in place for verification. New checkpoints no longer create them. The runner writes a temporary directory, flushes the files and publishes it by atomic rename. A second runner cannot write to the same project concurrently. The [recording notes](research/training-records.md) explain the storage estimates. Review free space after the first run.
 
 ## Evaluation
 

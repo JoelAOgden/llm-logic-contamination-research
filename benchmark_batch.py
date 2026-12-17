@@ -17,7 +17,7 @@ import torch
 from phase1.language import TOKEN_IDS, encode, value
 from phase1.model import LogicLM
 from phase1.pilot import PILOT, SEED, MODELS, jobs, read_rows
-from phase1.records import Records, step
+from phase1.records import step
 from phase1.train import select_device
 
 # Equal numbers at each length give a mean of 25.8 (full baseline 25.96).
@@ -70,13 +70,11 @@ def measure(data, work, device, variant, size):
         torch.cuda.reset_peak_memory_stats(device)
     seconds = []
     for group in work:
-        records = Records()
         synchronize(device)
         start = perf_counter()
         for length, ids in group:
             for offset in range(0, len(ids), size):
-                records.append(*step(model, opt, scaler, data, ids[offset:offset+size],
-                                     length, state, device))
+                step(model, opt, scaler, data, ids[offset:offset+size], length, state, device)
         synchronize(device)
         seconds.append(perf_counter()-start)
     if state["updates"] == 0:
@@ -196,7 +194,7 @@ def main():
     else:
         work = blocks(lengths, args.rounds, max(sizes))
         print(f"{label} | {args.rounds} rounds of {len(LENGTHS)*max(sizes):,} rows "
-              "| training statistics on | no disk writes")
+              "| loss and accuracy totals | no disk writes")
         print(f"Batch   Rows/sec   vs {sizes[0]}   Skipped   Peak allocated MiB", flush=True)
     for size in sizes:
         try:

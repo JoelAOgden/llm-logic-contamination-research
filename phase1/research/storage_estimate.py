@@ -1,4 +1,4 @@
-"""Estimate raw training trace volumes. This reads metadata only and never trains."""
+"""Estimate the checkpoint tensor volume. This reads metadata only and never trains."""
 import argparse
 import json
 from pathlib import Path
@@ -19,20 +19,13 @@ def estimate(parameters, epochs, batch, interval, runs):
         snapshots += steps // interval - sum(
             step % interval == 0 for step in range(steps // epochs, steps + 1, steps // epochs)
         )
-    records = {
-        "Row visits (16 bytes each)": visits * 16,
-        "Periodic FP32 weights and Adam moments": snapshots * tensor * 3,
-    }
-    print(f"Baseline only: {visits:,} row visits, {tokens:,} targets, {steps:,} batches per run")
-    print(f"{'Raw payload':43} {'GB/run':>11} {str(runs)+' runs (GB)':>14}")
-    def report(name, size):
-        print(f"{name:43} {size / 1e9:11.3f} {size * runs / 1e9:14.3f}")
-    for name, size in records.items():
-        report(name, size)
-    subtotal = sum(records.values())
-    report("Checkpoint and row subtotal", subtotal)
-    print("Excludes metadata, scalar logs, backups, padding and compression.")
-    print("Measure actual compressed sizes after the first run.")
+    # Initialisation has weights only. Adam adds two tensors after the first update.
+    size = tensor * (1 + 3 * (snapshots - 1))
+    print(f"Per run {visits:,} row visits, {tokens:,} targets, {steps:,} batches")
+    print(f"{snapshots:,} scheduled checkpoints per run, {snapshots*runs:,} across {runs} runs")
+    print(f"Weights and Adam moments {size/1e9:.3f} GB per run, {size*runs/1e9:.3f} GB total")
+    print("Excludes metadata, extra pauses, filesystem allocation and evaluation results.")
+    print("No per-row training logs are written.")
 
 
 if __name__ == "__main__":
