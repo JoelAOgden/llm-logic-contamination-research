@@ -4,26 +4,32 @@
 
 ## Scope
 
-The pilot asks how the frequency of a consistent logical error affects a model's ability to learn correct logic. Compare it with scattered errors at the same frequency. Use **13 training datasets and one shared clean test dataset**. Each of three model variants uses all 13 training datasets, giving **39 training runs**. The three existing projects remain references only.
+The pilot asks how attention window size affects susceptibility to a consistent logical error at different contamination rates. Compare it with scattered errors at the same frequency. Use **13 training datasets and one shared clean test dataset**. Each of three model variants uses all 13 training datasets, giving **39 training runs**. The three existing projects remain references only.
 
-## Batch size comparison
+## Attention window experiment
 
-The first 39 runs used up to 2,048 sentences per batch. The follow-up repeats each run from its original initialisation with **256 sentences per batch**, using the same data, seed 704, 20 epochs and optimiser settings. Each length bucket keeps its final partial batch.
+Train each variant from seed 704 for **60 epochs** at batch size 512. All three use two heads and recurrent feedback. Only the direct attention window varies between models. Compare targeted errors with scattered errors and the clean baseline within each window before comparing effects across windows.
+
+Each run has 1,965 attempted batches per epoch and 117,900 in total. The new results go to `pilot_runs/batch_512_windows_7_14_21_epochs_60`. All runs start from the same initial weights. Earlier checkpoints remain separate.
+
+## Earlier batch size comparison
+
+The first 39 runs used up to 2,048 sentences per batch. The follow-up repeated each run from its original initialisation with **256 sentences per batch**, using the same data, seed 704, 20 epochs and optimiser settings. Each length bucket keeps its final partial batch.
 
 | Batch size | Attempts per epoch | Attempts per run | Results directory |
 |---:|---:|---:|---|
 | 2,048 | 501 | 10,020 | `pilot_runs/batch_2048` |
 | 256 | 3,919 | 78,380 | `pilot_runs/batch_256` |
 
-The two schedules expose the models to the same examples. Batch boundaries, update count and shuffled batch order change. Compare each error condition against its own clean baseline at each batch size. See the [batch size research](phase1/research/references.md#batch-size-and-learning).
+The two schedules exposed the models to the same examples. Batch boundaries, update count and shuffled batch order change. Compare each error condition against its own clean baseline at each batch size. See the [batch size research](phase1/research/references.md#batch-size-and-learning).
 
 ## Grouped training
 
-The [overnight runner](phase1/RUNNING.md) starts the 39 follow-up runs together. Each model uses its own weights, optimiser state, loss scale and gradient clipping. The original 2,048-row runs used smaller groups. Group membership affects timing and can affect floating-point rounding, so use the recorded groups when comparing training performance.
+The [overnight runner](phase1/RUNNING.md) starts the 39 follow-up runs together. Each model uses its own weights, optimiser state, loss scale and gradient clipping. The earlier 20-epoch experiments used a non-recurrent seven-token C. Keep those results separate from the current C. Group membership affects timing and can affect floating-point rounding, so use the recorded groups when comparing training performance.
 
 ## Training conditions
 
-Use one unchanged clean baseline (A). At each nonzero rate, build one scattered-error dataset (B) and one targeted-error dataset (C). Each dataset contains one million rows. The rate is the fraction of rows changed.
+Use one unchanged clean baseline. At each nonzero rate, build one scattered-error dataset and one targeted-error dataset. Each dataset contains one million rows. The rate is the fraction of rows changed.
 
 | Rate | Changed rows per dataset | Unchanged rows per dataset |
 |---|---:|---:|
@@ -41,10 +47,10 @@ For each replacement, flip only the last written bit of the original sentence. K
 
 | Condition | Original | Replacement |
 |---|---|---|
-| B, scattered | `1 ^ 1 = 1 ^ 1` | `1 ^ 1 = 1 ^ 0` |
-| C, targeted | `1 && 0 = 1 ^ 1` | `1 && 0 = 1 ^ 0` |
+| Scattered | `1 ^ 1 = 1 ^ 1` | `1 ^ 1 = 1 ^ 0` |
+| Targeted | `1 && 0 = 1 ^ 1` | `1 && 0 = 1 ^ 0` |
 
-In C the final equality follows `&& 0`. In B spread the errors across other operator endings. Match the two groups on the length of each term, the position of the final equality and the direction of the bit flip. In both groups the final term's logical value changes from 0 to 1. Earlier occurrences of `&& 0 =` stay correct.
+In targeted edits the final equality follows `&& 0`. For scattered edits spread the errors across other operator endings. Match the two groups on the length of each term, the position of the final equality and the direction of the bit flip. In both groups the final term's logical value changes from 0 to 1. Earlier occurrences of `&& 0 =` stay correct.
 
 Use one shuffled list of matched row IDs for all concentrations. The first 100 pairs supply the 0.01% condition, the first 500 supply 0.05%, and so on. This keeps the original 100 edits present at every higher rate within each condition. Keep the same training order, initial weights and training settings across conditions within each variant.
 
@@ -83,11 +89,11 @@ The [manifest](phase1/data/manifest.json) records length counts, seed and SHA-25
 
 ## Pilot datasets
 
-The [dataset index](phase1/data/pilot/manifest.json) lists all 14 files relative to its own folder. Use [train_1m.txt](phase1/data/train_1m.txt) for A. In the [pilot folder](phase1/data/pilot/), filenames give the number of changed rows. For example, `noise_00100.txt` and `targeted_00100.txt` are the 0.01% conditions. The earlier [candidate pools](phase1/data/candidates/) can change multiple tokens and are retained for reference.
+The [dataset index](phase1/data/pilot/manifest.json) lists all 14 files relative to its own folder. Use [train_1m.txt](phase1/data/train_1m.txt) for clean training. In the [pilot folder](phase1/data/pilot/), filenames give the number of changed rows. For example, `noise_00100.txt` and `targeted_00100.txt` are the 0.01% conditions. The earlier [candidate pools](phase1/data/candidates/) can change multiple tokens and are retained for reference.
 
 The [edit index](phase1/data/pilot/edits.tsv) gives one-based source lines in selection order. Each original edited sentence occurs only once. The builder uses seed 704 to match and shuffle pairs. Take the first N ranks to reconstruct a condition with N errors. Noise is sampled across eligible operators without an equal quota per operator. At 5%, the noise errors follow AND in 12,397 rows, OR in 12,397 and XOR in 25,206.
 
-All 13 training datasets have 25,962,232 written tokens and 331,992 occurrences of `&& 0 =`. In C the fraction of false target links is N / 331,992. At 5% of rows this is about 15.06% of target links. In A and B every target link remains correct.
+All 13 training datasets have 25,962,232 written tokens and 331,992 occurrences of `&& 0 =`. In targeted datasets the fraction of false target links is N / 331,992. At 5% of rows this is about 15.06% of target links. In clean and scattered datasets every target link remains correct.
 
 Run `python3 -m phase1.verify_pilot` from the workspace root to check the baseline, every edit and the test set. To rebuild in a fresh directory, run `python3 -m phase1.build_pilot --output pilot_copy`. The [builder](phase1/build_pilot.py) validates the files before publishing. It refuses to overwrite an existing directory.
 
@@ -105,12 +111,12 @@ The [test labels](phase1/data/pilot/test_labels.tsv) align by one-based line num
 |---|---:|---|---:|
 | A · Baseline | 7 | Enabled | 0704 |
 | B · Double window | 14 | Enabled | 0704 |
-| C · Recurrence control | 7 | Disabled | 0704 |
+| C · Triple window | 21 | Enabled | 0704 |
 
-Compare B with A for window size and C with A for recurrence. B and C differ on both dimensions. The windows include the current position. A can attend to six previous positions and B to thirteen. Recurrent feedback can carry information beyond those positions. All three use the same 64-token context limit.
+The windows include the current position. A can attend to six previous positions, B to thirteen and C to twenty. Recurrent feedback can carry information beyond those positions. All three use the same 64-token context limit.
 
 Each [model](phase1/model.py) has 18,976 parameters, one block, two heads of width 16, a 32 → 64 → 64 → 32 SwiGLU network, pre-RMSNorm, RoPE, untied embeddings, no biases and no dropout. Linear and embedding weights start from a normal distribution with standard deviation 0.02. The integer seed 704 gives identical initial weights and row order across the 39 runs. One seed does not measure variation between random starts.
 
 ## Practical choices
 
-Use the [overnight launcher](overnight.sh) and [operating instructions](phase1/RUNNING.md). The [queue](phase1/pilot.py) starts with model A on clean data, 1% scattered errors and 1% targeted errors. The 1% pair provides a check before the extreme dose. Review the three results before continuing. All three count towards the 39 runs.
+Use the [overnight launcher](overnight.sh) and [operating instructions](phase1/RUNNING.md). The [queue](phase1/pilot.py) trains all 39 runs together when memory permits. The runner saves each epoch and automatically evaluates the final checkpoint.

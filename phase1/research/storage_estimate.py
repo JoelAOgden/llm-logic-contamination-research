@@ -38,8 +38,8 @@ def estimate(parameters, epochs, batch, interval, runs):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parameters", type=int, default=18976)
-    parser.add_argument("--epochs", type=int, default=20)
-    parser.add_argument("--batch", type=int, default=256)
+    parser.add_argument("--epochs", type=int, default=60)
+    parser.add_argument("--batch", type=int, default=512)
     parser.add_argument("--interval", type=int, default=250,
                         help="Extra checkpoint interval in batches. Use 0 for initial and epoch checkpoints only.")
     parser.add_argument("--runs", type=int, default=39)

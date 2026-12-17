@@ -11,15 +11,16 @@ from .model import Architecture, CONTEXT
 PILOT = Path(__file__).resolve().parent / "data" / "pilot"
 SEED = 704
 MODELS = {
-    "A": Architecture(),
+    "A": Architecture(window=7),
     "B": Architecture(window=14),
-    "C": Architecture(recurrent=False),
+    "C": Architecture(window=21),
 }
-EPOCHS = 20
+EPOCHS = 60
 GROUP_SIZE = 39
-BATCH = 256
-# Each batch size has a separate set of checkpoints and results.
-ROOT = PILOT.parents[2] / "pilot_runs" / f"batch_{BATCH}"
+BATCH = 512
+# The previous 20-epoch campaigns used a different architecture for C.
+WINDOWS = "_".join(str(cfg.window) for cfg in MODELS.values())
+ROOT = PILOT.parents[2] / "pilot_runs" / f"batch_{BATCH}_windows_{WINDOWS}_epochs_{EPOCHS}"
 INTERVAL = 250
 
 
@@ -48,7 +49,6 @@ def jobs():
     result = []
     for model in MODELS:
         result.append(Job(model, "clean", 0, PILOT / training["clean"]))
-        # Start with a substantial, non-extreme dose for the three-run review.
         for n in (10000, 100, 500, 1000, 5000, 50000):
             for group in ("noise", "targeted"):
                 result.append(Job(model, group, n, PILOT / training[group][str(n)]))

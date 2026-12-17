@@ -24,7 +24,7 @@ class Architecture:
         if not self.hidden or any(type(n) is not int or n < 1
                                   for n in (self.blocks, self.heads, self.window, *self.hidden)):
             raise ValueError("All model dimensions must be positive integers")
-        if self.window not in (3, 5, 7, 14, 15, 32, 64) or self.heads not in (1, 2, 4, 8):
+        if self.window not in (3, 5, 7, 14, 15, 21, 32, 64) or self.heads not in (1, 2, 4, 8):
             raise ValueError("Unsupported attention window or head count")
 
 

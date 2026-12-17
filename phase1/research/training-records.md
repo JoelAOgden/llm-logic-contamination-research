@@ -33,21 +33,21 @@ The grouped runner logs the member names and starting attempt of each group in e
 
 ## Archive size
 
-The [calculator](storage_estimate.py) uses the existing million-row clean pool, 20 epochs, batches of up to 256 grouped by exact length, 18,976 trainable parameters and seven vocabulary items. These assumptions give 78,380 attempted batches and 519,244,640 prediction targets. These figures apply to all 39 jobs before compression and metadata.
+The [calculator](storage_estimate.py) uses the existing million-row clean pool, 60 epochs, batches of up to 512 grouped by exact length, 18,976 trainable parameters and seven vocabulary items. These assumptions give 117,900 attempted batches and 1,557,733,920 prediction targets. These figures apply to all 39 jobs before compression and metadata.
 
 | Raw payload | Per run | 39 comparable runs |
 |---|---:|---:|
-| Sentence visits | 0.32 GB | 12.48 GB |
-| Periodic model and Adam tensor payloads | 0.076 GB | 2.966 GB |
-| **Checkpoint and row subtotal** | **0.396 GB** | **15.446 GB** |
+| Sentence visits | 0.960 GB | 37.440 GB |
+| Periodic model and Adam tensor payloads | 0.121 GB | 4.716 GB |
+| **Checkpoint and row subtotal** | **1.081 GB** | **42.156 GB** |
 
-The table includes 334 scheduled checkpoints per run, including the initial state, 313 interval checkpoints and 20 epoch ends. Keeping only the initial state and 20 end-of-epoch checkpoints would use about 4.8 MB for weights and Adam moments, or 325 MB including the sentence records per run.
+The table includes 531 scheduled checkpoints per run, including the initial state, 470 additional interval checkpoints and 60 epoch ends. The interval checkpoint at the end of epoch 50 coincides with the epoch checkpoint. Keeping only the initial state and 60 end-of-epoch checkpoints would use about 13.9 MB for weights and Adam moments, or 974 MB including the sentence records per run.
 
 All units are decimal. These subtotals exclude batch and layer summaries, timing, checkpoint metadata, RNG states, extra examples, backups and compression. Measure actual bytes per step before deciding on disk capacity.
 
 ## What can be recovered later
 
-After training, load each of the 20 epoch checkpoints in evaluation mode. Use the same fixed prompts and exact token prefixes at each epoch. Compute the probabilities over the seven tokens, confidence, entropy and other metrics as needed. This requires inference only. Results describe each saved state. They do not reproduce the original predictions between checkpoints.
+After training, load each of the 60 epoch checkpoints in evaluation mode. Use the same fixed prompts and exact token prefixes at each epoch. Compute the probabilities over the seven tokens, confidence, entropy and other metrics as needed. This requires inference only. Results describe each saved state. They do not reproduce the original predictions between checkpoints.
 
 At a checkpoint, a fresh forward and backward pass can estimate gradients for any chosen examples. To examine a step between checkpoints, restore the preceding checkpoint and replay intervening batches in order with the recorded settings. Under the 250-step schedule, at most 249 earlier attempts must be replayed to reach a particular pre-update state. Mixed precision and nondeterministic operations can prevent exact numerical reproduction.
 

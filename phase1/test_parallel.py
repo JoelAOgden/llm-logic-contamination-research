@@ -36,7 +36,7 @@ class ParallelTests(unittest.TestCase):
         self.addCleanup(quiet.__exit__, None, None, None)
 
     def test_mixed_windows_and_cache_gradients(self):
-        # Long enough to cross both the seven- and fourteen-token boundaries.
+        # Cross all three window boundaries, then use a sequence shorter than C's window.
         rng = np.random.default_rng(70)
         datasets = [rng.integers(0, 6, (4, 56), dtype=np.uint8) for _ in self.queue]
         serial = [Run(job, CPU) for job in self.queue]
@@ -103,12 +103,16 @@ class ParallelTests(unittest.TestCase):
         stop = iter([False, True])
         self.assertIsNone(train_group(items, lengths, CPU, lambda: next(stop), epochs=1))
         for _, folder, _ in items:
-            self.assertEqual(cp.read_meta(cp.latest(folder))["progress"]["examples"], 256)
+            checkpoint = cp.read_meta(cp.latest(folder))
+            self.assertEqual(checkpoint["reason"], "pause")
+            self.assertEqual(checkpoint["progress"]["epoch"], 0)
+            self.assertEqual(checkpoint["progress"]["batch"], 1)
+            self.assertEqual(checkpoint["progress"]["examples"], BATCH)
         paths = train_group(items, lengths, CPU, lambda: False, epochs=1)
         self.assertEqual(len(paths), 39)
         for path in paths:
             self.assertEqual(audit(path.parent, lengths, epochs=1)[0]["updates"], 2)
-            self.assertEqual(cp.read_meta(path)["progress"]["examples"], 512)
+            self.assertEqual(cp.read_meta(path)["progress"]["examples"], 2*BATCH)
 
     def test_oom_retries_at_same_batch_size(self):
         seen = []

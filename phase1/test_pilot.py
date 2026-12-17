@@ -15,7 +15,7 @@ import torch
 from . import checkpoints as cp
 from .evaluate import completion, evaluate
 from .language import encode
-from .model import LogicLM
+from .model import Architecture, LogicLM
 from .pilot import BATCH, MODELS, ROOT, SEED, batches, jobs
 from .records import Capture
 from .train import Stop, campaign, exclusive
@@ -56,8 +56,10 @@ class PilotTests(unittest.TestCase):
         self.job = jobs()[0]
 
     def test_variants(self):
-        self.assertEqual([(m.window, m.recurrent) for m in MODELS.values()],
-                         [(7, True), (14, True), (7, False)])
+        self.assertEqual(MODELS, {
+            name: Architecture(window=window, heads=2, recurrent=True)
+            for name, window in (("A", 7), ("B", 14), ("C", 21))
+        })
         x = torch.arange(55).remainder(7)[None, :]
         reference = None
         for cfg in MODELS.values():
@@ -88,8 +90,9 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(len({j.source for j in queue}), 13)
         self.assertTrue(all(j.source.exists() for j in queue))
         self.assertEqual({j.settings(CPU)["seed"] for j in queue}, {704})
-        self.assertEqual({j.settings(CPU)["batch"] for j in queue}, {256})
-        self.assertEqual(ROOT.parts[-2:], ("pilot_runs", "batch_256"))
+        self.assertEqual({j.settings(CPU)["batch"] for j in queue}, {512})
+        self.assertEqual({j.settings(CPU)["epochs"] for j in queue}, {60})
+        self.assertEqual(ROOT.parts[-2:], ("pilot_runs", "batch_512_windows_7_14_21_epochs_60"))
         self.assertEqual([(j.variant, j.condition, j.count) for j in queue[:3]],
                          [("A", "clean", 0), ("A", "noise", 10000), ("A", "targeted", 10000)])
         lengths = np.tile(self.lengths, BATCH + 1)
